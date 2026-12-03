@@ -92,16 +92,17 @@ _Cada historia debe incluir formato clásico, criterios de aceptación y validac
 
 | Campo | Detalle |
 |-------|---------|
-| Historia | Como propietaria, quiero corregir la cantidad disponible de una variante indicando un motivo, para mantener el stock actualizado cuando detecto diferencias con la mercadería física, conservando un registro de los cambios. |
+| Historia | Como propietaria, quiero corregir la cantidad disponible de una variante indicando un motivo, para mantener el stock actualizado cuando detecto diferencias con la mercadería física o cuando llega mercadería de una variante ya cargada, conservando un registro de los cambios. |
 | Módulo | STK |
-| Requisitos relacionados | RF-STK-06, RF-STK-07, RF-STK-13, RF-STK-14, RF-STK-15 |
+| Requisitos relacionados | RF-STK-06, RF-STK-07, RF-STK-13, RF-STK-14, RF-STK-15, RF-STK-22 |
 
 ### Criterios de aceptación
 
-1. Dado que detecto una diferencia física, puedo corregir la cantidad disponible de una variante que ya tenía una cantidad cargada.
+1. Dado que detecto una diferencia física o recibo mercadería, puedo corregir la cantidad disponible de una variante que ya tenía una cantidad cargada.
 2. Dado que hago una corrección, el sistema me exige elegir un motivo de una lista de opciones simples.
 3. Dado que confirmo la corrección, el sistema no permite que la cantidad resultante sea negativa.
 4. Dado que se guarda la corrección, el sistema registra fecha, variante, cantidad anterior, cantidad nueva y motivo en un historial.
+5. Dado que corrijo una cantidad, puedo indicarla como cantidad final o como unidades a sumar o restar, y el sistema me muestra la cantidad resultante antes de confirmar.
 
 ### Validación INVEST
 

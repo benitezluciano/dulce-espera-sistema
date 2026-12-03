@@ -58,7 +58,7 @@ flowchart TD
     A[Acceso con cuenta de Google] --> B[Buscar: inicio]
     B --> C[Resultados y filtros]
     C --> D[Detalle de producto y variantes]
-    D --> E[Asignar o corregir stock]
+    D --> E[Asignar, corregir o reponer stock]
     D --> F[Historial de correcciones]
     D --> G[Editar o inactivar producto]
     D --> AO[Inactivar o reactivar variante]
@@ -84,6 +84,7 @@ flowchart TD
     AF --> AH[Editar datos del Cliente]
     AI[Administración: menú] --> AJ[Nuevo producto]
     AJ --> AK
+    AK -->|Asignar cantidades ahora| E
     AI --> AL[Catálogos]
     AL --> AM[Consultar y mantener valores]
     AI --> AN[Carga inicial de stock]
@@ -103,7 +104,7 @@ estado transversal.
 | UI-02 | Detalle de producto y variantes | HU-03, HU-04, HU-18, HU-19, HU-20 | CU-03, CU-04, CU-18, CU-19, CU-20 | Acceso desde resultados; muestra cantidades y acciones disponibles, incluida la inactivación de variantes. |
 | UI-03 | Alta y edición de producto | HU-01, HU-03, HU-18 | CU-01, CU-03, CU-18 | Datos generales y variantes en secciones diferenciadas; también agrega variantes a un producto existente. |
 | UI-04 | Carga inicial de stock | HU-02 | CU-02 | Selección de archivo, validación, resumen de errores y confirmación. |
-| UI-05 | Asignación o corrección de stock | HU-03, HU-04 | CU-03, CU-04 | Flujo compartido; solo la corrección pide motivo y compara antes/después. |
+| UI-05 | Asignación, corrección y reposición de stock | HU-03, HU-04 | CU-03, CU-04 | Una pantalla con dos modos: asignar cantidades a varias variantes sin cantidad (sin motivo) y corregir o reponer una variante (con motivo y resumen antes/después). |
 | UI-06 | Historial de correcciones | HU-19 | CU-19 | Consulta ordenada, filtrable y de solo lectura. |
 | UI-07 | Administración de catálogos | HU-16, HU-17 | CU-16, CU-17 | Selección de catálogo y mantenimiento de valores en una sección administrativa. |
 | UI-08 | Nueva venta | HU-07, HU-09 | CU-07, CU-09 | Flujo compartido que termina en cobro o en asociación a un Cliente. |
@@ -231,8 +232,8 @@ por nombre y operarse cómodamente desde el celular.
 pendiente de ajuste por la inactivación de variantes (DEC-009).
 
 **Navegación:** Viene de UI-01 (al tocar un resultado) y de UI-03 (tras guardar un
-producto). Va a UI-03 (editar producto, agregar variante), UI-05 (asignar o
-corregir stock) y UI-06 (historial de una variante).
+producto). Va a UI-03 (editar producto, agregar variante), UI-05 (asignar,
+corregir o reponer stock) y UI-06 (historial de una variante).
 
 **Objetivo de la pantalla:** Mostrar un producto con todos sus datos y todas sus
 variantes, y ser el punto de partida de las acciones de gestión sobre el producto
@@ -267,8 +268,8 @@ evita pantallas sobrecargadas.
 - Agregar variante: abre UI-03 en la sección de variantes (CU-03). No se ofrece si
   el producto está inactivo o si tiene una variante única activa (RN16); en ese
   último caso, una variante cargada por error se inactiva y se agrega la correcta.
-- Por variante activa: "Asignar stock" (solo si no tiene cantidad), "Corregir
-  stock" (CU-04), "Ver historial" (CU-19) e "Inactivar variante" (CU-20). Las
+- Por variante activa: "Asignar stock" (solo si no tiene cantidad), "Corregir o
+  reponer stock" (CU-04), "Ver historial" (CU-19) e "Inactivar variante" (CU-20). Las
   primeras abren UI-05 y UI-06; la inactivación pide confirmación y advierte si la
   variante tiene stock o es la única activa (RF-CAT-26).
 - Por variante inactiva: "Reactivar variante" y "Ver historial".
@@ -287,7 +288,8 @@ evita pantallas sobrecargadas.
 
 - La pantalla no tiene formularios propios; están en UI-03 y UI-05.
 - Código interno y categoría se muestran solo como lectura.
-- Una variante sin cantidad asignada ofrece "Asignar stock" y no "Corregir stock".
+- Una variante sin cantidad asignada ofrece "Asignar stock" y no "Corregir o reponer
+  stock".
 - Una variante inactiva conserva su cantidad visible, pero no admite asignar ni
   corregir stock hasta reactivarla (RF-STK-21).
 
@@ -323,9 +325,10 @@ depende de gestos como mantener presionado.
 **Wireframe:** Pendiente; guardar como `diagramas/wireframes/03-alta-edicion-producto.png`.
 
 **Navegación:** Viene de Administración (UI-14, "Nuevo producto") y de UI-02
-("Editar producto" y "Agregar variante"). Al guardar va a UI-02 con un aviso de
-éxito; al cancelar vuelve a la pantalla de origen. Desde UI-02 se ofrece asignar
-stock (UI-05).
+("Editar producto" y "Agregar variante"). Al guardar un alta o nuevas variantes,
+muestra el aviso de éxito con dos opciones: "Asignar cantidades ahora" (UI-05, con
+las variantes recién creadas) y "Ver producto" (UI-02). Al guardar una edición va
+directo a UI-02. Al cancelar vuelve a la pantalla de origen.
 
 **Objetivo de la pantalla:** Permitir que Silvia registre un producto con sus
 variantes, corrija sus datos generales o agregue variantes que faltan, con un
@@ -376,7 +379,8 @@ mantiene acotado el inventario de pantallas y reutiliza las validaciones.
 - Marcar talle, género o color como "No aplica" cuando el producto no lo requiera.
 - Agregar un valor de catálogo que falta (por ejemplo, un color nuevo) desde el
   propio selector, con la opción "Agregar valor" al final de la lista.
-- Guardar: valida, informa el resultado y lleva a UI-02.
+- Guardar: valida e informa el resultado. Si se crearon variantes, ofrece asignar sus
+  cantidades en UI-05 en ese momento o más tarde desde UI-02; si no, lleva a UI-02.
 - Cancelar: si hay datos ingresados sin guardar, pide confirmación antes de
   descartarlos.
 - En edición, ver el resumen de cambios (valor anterior y nuevo) antes de
@@ -402,8 +406,9 @@ cargó por error, se inactiva en UI-02 (CU-20) y se agrega la correcta.
   RN18). En "Agregar variante" se omiten las combinaciones que ya existen, activas o
   inactivas, y se informa cuántas; si la existente está inactiva, se ofrece
   reactivarla (RF-CAT-28, RN47).
-- Las variantes generadas quedan sin cantidad; la cantidad se asigna después en UI-05
-  (CU-03), sin pedir motivo.
+- Las variantes generadas quedan sin cantidad; la cantidad se asigna a continuación en
+  UI-05 (CU-03), sin pedir motivo. Se mantiene separada de esta pantalla para que cada
+  una resuelva una sola tarea: aquí se define qué variantes existen y allí cuántas hay.
 
 **Alta rápida de valores de catálogo:** El selector de cada catálogo termina con
 "Agregar valor", que abre un panel con el nombre (y la posición, si es un talle). Se
@@ -452,8 +457,11 @@ catálogos (renombrar, ordenar, desactivar y reactivar) sigue en UI-07, según R
 - Guardando, con la confirmación desactivada para evitar envíos duplicados.
 - Resumen de cambios antes de confirmar la edición.
 - Confirmación al salir con datos sin guardar.
-- Éxito, que lleva a UI-02 con el aviso y, en el alta, el código generado y la
-  opción de asignar stock.
+- Éxito del alta o del agregado de variantes: aviso con el código generado (en el
+  alta) y las opciones "Asignar cantidades ahora" (UI-05) y "Ver producto" (UI-02).
+  Si se elige la segunda, las variantes quedan "Sin cantidad asignada" hasta que se
+  asignen.
+- Éxito de la edición, que lleva a UI-02 con el aviso.
 - Error de conexión: no se guarda nada parcial, se conservan los datos ingresados y
   se permite reintentar (CU-01 E6, CU-18 E7).
 - Producto inactivo, con aviso visible y variantes en solo lectura.
@@ -472,8 +480,153 @@ color, y exponen su estado a lectores de pantalla. Los controles tienen zonas
 táctiles cómodas y la barra fija no tapa el campo activo. Los errores nombran el
 campo y la acción.
 
+### UI-05 — Asignación, corrección y reposición de stock
+
+**Historias de Usuario asociadas:** HU-03, HU-04
+
+**Casos de uso asociados:** CU-03 (asignar), CU-04 (corregir o reponer)
+
+**Wireframe:** Pendiente; guardar como `diagramas/wireframes/05-asignar-corregir-stock.png`.
+
+**Navegación:** Viene de UI-03 (opción "Asignar cantidades ahora" tras guardar variantes
+nuevas) y de UI-02 (acciones "Asignar stock" y "Corregir o reponer stock" de una
+variante). Al confirmar o cancelar vuelve a UI-02 del producto.
+
+**Objetivo de la pantalla:** Permitir que Silvia registre cuántas unidades hay de cada
+variante, tanto por primera vez como cuando la cantidad cambia (llegó mercadería o
+hay una diferencia con lo que tiene en el local), con pocos toques y sin dejar de
+registrar qué pasó.
+
+**Modos de la pantalla:** Una sola pantalla con dos modos, porque comparten la
+identificación de la variante y la validación de cantidades, pero tienen reglas
+distintas.
+
+| Modo | Se abre desde | Qué se puede hacer |
+|------|---------------|--------------------|
+| Asignar | UI-03, "Asignar cantidades ahora"; UI-02, "Asignar stock" | Ingresar la cantidad de varias variantes del producto que no tienen cantidad, sin motivo y sin historial (CU-03). |
+| Corregir o reponer | UI-02, "Corregir o reponer stock" | Cambiar la cantidad de una sola variante que ya tiene cantidad, con motivo y resumen antes de confirmar (CU-04). |
+
+**Patrones de diseño propuestos:**
+
+- Encabezado compacto con el nombre y el código del producto, de solo lectura.
+- Modo Asignar: lista de las variantes activas sin cantidad, ordenadas por talle como
+  en UI-02, con un campo numérico por fila. Encima de la lista, un campo "Misma
+  cantidad para todas" con el botón "Aplicar a todas", que se muestra cuando hay dos
+  o más filas.
+- Modo Corregir o reponer: variante identificada, cantidad actual destacada y tres
+  chips para elegir cómo indicar el cambio: "Cantidad final", "Sumar" y "Restar".
+  Un único campo numérico y, debajo, el resultado calculado ("Quedará en 8").
+- Motivos como lista de opciones visibles, sin desplegable: son cinco y entran en
+  pantalla.
+- Panel inferior de resumen antes de confirmar una corrección.
+- Barra inferior fija con la acción principal y "Cancelar", al alcance del pulgar.
+
+**Justificación:** UI-03 define qué variantes existen y UI-05 cuántas hay de cada una;
+separarlas evita una pantalla con un campo de cantidad por cada talle y color, que en
+el celular obligaría a recorrer un formulario muy largo mientras se completan también
+los datos del producto. Por eso el alta termina ofreciendo pasar directo a UI-05 con
+un toque. Escribir una cantidad por variante es inevitable cuando difieren; el atajo
+"Misma cantidad para todas" evita repetirla cuando son iguales y, como cada fila sigue
+editable, no obliga a que lo sean. La reposición de mercadería de una variante
+existente es esperable (HU-06 busca justamente qué conviene reponer) y se resuelve con
+la misma corrección: sumar unidades
+en lugar de calcular el total evita un error de cuenta, deja el movimiento en el
+historial y no agrega un segundo mecanismo para modificar cantidades (DEC-011). Los
+chips "Sumar" y "Restar" evitan escribir un signo, que el teclado numérico del
+celular suele no tener. Mostrar el resultado calculado antes de confirmar cumple el
+criterio global de resumen en correcciones (sección 2).
+
+**Acciones principales e interacción:**
+
+- Modo Asignar: ingresar la cantidad de cada variante, o aplicar una misma cantidad a
+  todas y cambiar solo las que difieran; confirmar. Las filas que se dejen vacías
+  siguen "Sin cantidad asignada" y se pueden completar más tarde. El cero es una
+  cantidad válida (la variante queda "Agotado").
+- "Aplicar a todas" completa todas las filas con el valor indicado, reemplazando lo
+  que ya se hubiera escrito; después se puede cambiar cualquier fila.
+- Modo Corregir o reponer: elegir "Cantidad final", "Sumar" o "Restar", ingresar el
+  número, elegir el motivo, tocar "Revisar", comprobar el resumen y confirmar.
+- Cancelar: si hay datos ingresados sin guardar, pide confirmación antes de
+  descartarlos.
+- Al confirmar, vuelve a UI-02 con un aviso de éxito y las cantidades actualizadas.
+
+**Motivos de la corrección:** Una lista cerrada, de elección obligatoria y sin texto
+libre (RN19, RF-STK-13).
+
+| Motivo | Cuándo se usa |
+|--------|---------------|
+| Conteo físico | Al contar la mercadería, la cantidad real es distinta de la registrada. |
+| Error de carga | La cantidad se ingresó mal. |
+| Mercadería dañada o perdida | Se descartó, se rompió o no aparece. |
+| Reposición de mercadería | Llegó mercadería de una variante que ya tenía cantidad. |
+| Otro | Cualquier caso no previsto en los anteriores. |
+
+En el modo "Sumar" se propone "Reposición de mercadería", que se puede cambiar. En
+los demás casos no hay un motivo preseleccionado.
+
+**Información que se muestra:**
+
+- Producto: nombre y código interno (solo lectura).
+- Variante: talle, color, género y estampado (si aplica).
+- En Corregir o reponer: cantidad actual, el resultado calculado y, en el resumen,
+  cantidad anterior, cantidad nueva, diferencia (por ejemplo, "+6") y motivo.
+
+**Formulario y criterios:**
+
+- Las cantidades son números enteros, sin decimales, con teclado numérico (CU-03 E1,
+  CU-04 E1).
+- Asignar: la cantidad debe ser mayor o igual a cero; no pide motivo ni se registra en
+  el historial, porque no modifica un valor anterior (CU-03). Solo se guardan las filas
+  con cantidad.
+- Cantidad final: mayor o igual a cero.
+- Sumar o restar: la cantidad ingresada es un entero positivo. El resultado no puede
+  ser menor a cero; si lo es, el error indica la cantidad actual y no permite
+  continuar (RF-STK-07, RF-STK-22, CU-04 E8).
+- El motivo es obligatorio y el botón "Revisar" no avanza sin él (RN19, CU-04 E2).
+- Si el resultado coincide con la cantidad actual (por ejemplo, se suman cero
+  unidades), informa que no hay cambios y no guarda (CU-04 E3).
+- Cada corrección confirmada queda en el historial con fecha, variante, cantidad
+  anterior, cantidad nueva y motivo (RN20), consultable desde UI-06.
+- Una variante inactiva no admite asignar ni corregir (RF-STK-21); UI-02 no ofrece
+  esas acciones y, si la variante se inactivó mientras tanto, informa que debe
+  reactivarse primero (CU-04 E7).
+- Los errores se muestran junto a la fila o el campo y explican qué corregir.
+
+**Estados a representar:**
+
+- Asignar con todas las filas vacías y con el atajo "Misma cantidad para todas".
+- Asignar con filas completas, filas vacías y una fila con error (decimal o negativo).
+- Corregir o reponer en cada uno de los tres modos de ingreso, con el resultado
+  calculado.
+- Error por resultado negativo.
+- Sin cambios: el resultado coincide con la cantidad actual.
+- Panel de resumen antes de confirmar la corrección.
+- Confirmación al salir con datos sin guardar.
+- Guardando, con la confirmación desactivada para evitar envíos duplicados.
+- Éxito: vuelve a UI-02 con el aviso.
+- Error de conexión: no se guarda nada, se conservan los datos ingresados y se permite
+  reintentar (CU-03 E5, CU-04 E6).
+- Variante inactiva.
+
+**Prueba de recorrido para el wireframe:** Primera prueba: después de registrar
+"Body manga larga" con los talles 1 a 5 en rosa, asignar 3 unidades a cada talle con
+"Misma cantidad para todas" y contar los toques desde "Asignar cantidades ahora";
+repetir ingresando cinco cantidades distintas, para medir cuánto ahorra el atajo.
+Segunda prueba: llegan 6 bodies talle 2 rosa que ya tenían 2 unidades; desde UI-02,
+sumar 6 y contar los toques hasta ver 8 en el detalle. Tercera prueba: el sistema
+indica 3 unidades pero al contar hay 1; corregir con la cantidad final y el motivo
+"Conteo físico".
+
+**Accesibilidad:** Cada campo de cantidad tiene una etiqueta visible con el talle y el
+color de su variante, y un tamaño de texto de al menos 16 px. El resultado calculado
+se muestra como texto y se anuncia a los lectores de pantalla cuando cambia. Los
+chips de modo y los motivos indican la opción elegida con un símbolo o texto, no solo
+con color. Los controles tienen zonas táctiles cómodas y la barra fija no tapa el
+campo activo.
+
 ### Fichas pendientes
 
-Continuar con UI-04 (Carga inicial de stock), y luego avanzar por el resto del
-inventario de la sección 4. La pantalla UI-14 (menú de Administración) no tiene
+Continuar con UI-06 (Historial de correcciones) y el resto del inventario de la
+sección 4. La ficha UI-04 (Carga inicial de stock) se redactará cuando se defina
+cómo se hará la carga inicial. La pantalla UI-14 (menú de Administración) no tiene
 ficha propia por ahora: solo da acceso a UI-03, UI-04 y UI-07.
