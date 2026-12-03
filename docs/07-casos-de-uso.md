@@ -25,7 +25,7 @@ No hay actores secundarios en el MVP: WhatsApp e Instagram son canales externos 
 | CU-01 | Registrar un producto con sus variantes | HU-01 | RF-CAT-01 a 10 | RN13, RN15, RN16, RN18 |
 | CU-02 | Cargar el stock inicial mediante una planilla | HU-02 | RF-STK-01, 02, 10, 11, 12 | RN21 |
 | CU-03 | Asignar stock a un producto o variante nueva | HU-03 | RF-STK-02, 03, 12; RF-CAT-28 | RN18, RN47 |
-| CU-04 | Corregir manualmente el stock | HU-04 | RF-STK-06, 07, 13, 14, 15, 21 | RN19, RN20, RN46 |
+| CU-04 | Corregir manualmente el stock | HU-04 | RF-STK-06, 07, 13, 14, 15, 21, 22 | RN19, RN20, RN46 |
 | CU-05 | Buscar productos combinando filtros | HU-05 | RF-BUS-01 a 07, 09 a 13 | RN04 |
 | CU-06 | Identificar productos con stock bajo o agotado | HU-06 | RF-BUS-08, 14 | — |
 | CU-07 | Registrar una venta cobrada | HU-07 | RF-VTA-01 a 09, 11, 12, 14 a 16; RF-VTA-23; RF-STK-16 | RN14, RN22 a RN26, RN46 |
@@ -188,7 +188,7 @@ No hay actores secundarios en el MVP: WhatsApp e Instagram son canales externos 
 |-------|---------|
 | Identificador | CU-04 |
 | Nombre | Corregir manualmente el stock |
-| Descripción | La propietaria corrige la cantidad disponible de una variante cuando detecta una diferencia con la mercadería física, indicando un motivo. El sistema conserva un historial de cada corrección. |
+| Descripción | La propietaria corrige la cantidad disponible de una variante cuando detecta una diferencia con la mercadería física o cuando llega mercadería de una variante ya cargada, indicando un motivo. Puede ingresar la cantidad final o las unidades a sumar o restar. El sistema conserva un historial de cada corrección. |
 | Actores | Principal: Propietaria / Secundario: Ninguno |
 | Precondiciones | La propietaria accedió al sistema. La variante existe, está activa y ya tiene una cantidad asignada. |
 | Postcondiciones | Éxito: la variante queda con la nueva cantidad y se registra en el historial la fecha, la variante, la cantidad anterior, la cantidad nueva y el motivo. Fallo: la cantidad de la variante no cambia y no se registra ninguna corrección. |
@@ -198,7 +198,7 @@ No hay actores secundarios en el MVP: WhatsApp e Instagram son canales externos 
 | # | Acción (actor) | Reacción (sistema) |
 |---|----------------|--------------------|
 | 1 | Selecciona la variante a corregir (desde una búsqueda). | Muestra la identificación del producto y de la variante, y su cantidad actual. |
-| 2 | Elige la opción de corregir cantidad e ingresa la cantidad real. | Valida que sea un número entero mayor o igual a cero. |
+| 2 | Elige la opción de corregir cantidad e ingresa la cantidad final, o las unidades a sumar o restar. | Valida que sea un número entero y que la cantidad resultante sea mayor o igual a cero. |
 | 3 | — | Solicita seleccionar un motivo de una lista de opciones simples. |
 | 4 | Selecciona el motivo. | Muestra un resumen con la cantidad anterior, la nueva y el motivo, y solicita confirmación. |
 | 5 | Confirma la corrección. | Actualiza la cantidad de la variante y registra la corrección en el historial. |
@@ -208,18 +208,19 @@ No hay actores secundarios en el MVP: WhatsApp e Instagram son canales externos 
 
 | # | Situación | Respuesta del sistema |
 |---|-----------|-----------------------|
-| E1 | La cantidad ingresada es negativa, decimal o no numérica. | Informa el error y no permite continuar. |
+| E1 | La cantidad final es negativa, o la cantidad ingresada es decimal o no numérica. | Informa el error y no permite continuar. |
 | E2 | No se selecciona un motivo. | No permite confirmar la corrección. |
-| E3 | La cantidad ingresada es igual a la actual. | Informa que no hay cambios y no registra una corrección. |
+| E3 | La cantidad resultante es igual a la actual (por ejemplo, se suman cero unidades). | Informa que no hay cambios y no registra una corrección. |
 | E4 | La variante no tiene una cantidad asignada previamente. | Indica que debe asignarse el stock por primera vez (CU-03). |
 | E5 | La propietaria cancela antes de confirmar. | Mantiene la cantidad original sin registrar nada. |
 | E6 | Se pierde la conexión al confirmar. | Informa que no pudo guardar; no modifica la cantidad ni el historial. |
 | E7 | La variante está inactiva. | No permite corregir la cantidad e indica que debe reactivarse primero (CU-20). |
+| E8 | Las unidades a restar superan la cantidad actual, y el resultado sería negativo. | Informa que la cantidad no puede quedar por debajo de cero, muestra la cantidad actual y no permite continuar. |
 
 | Campo | Detalle |
 |-------|---------|
 | Rendimiento | Respuesta ágil desde el celular; valor objetivo a definir. |
-| Frecuencia | Ocasional, cuando se detectan diferencias físicas (por ejemplo, al revisar el local antes de una compra). |
+| Frecuencia | Cada vez que llega mercadería de variantes ya cargadas y, ocasionalmente, cuando se detectan diferencias físicas (por ejemplo, al revisar el local antes de una compra). |
 | Importancia | Alta: sostiene la confiabilidad del stock, objetivo central del proyecto. |
 | Urgencia | Alta. |
 

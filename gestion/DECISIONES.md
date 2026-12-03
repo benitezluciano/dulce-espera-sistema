@@ -167,3 +167,25 @@
   - Permitir precio cero: descartada para evitar productos vendibles sin precio.
 - **Consecuencias:** Se modifican RF-CAT-02, RF-CAT-07, RNF-04, la sección 4.1 de requisitos, RN48 y los casos de uso CU-01 y CU-18. Una consecuencia de la lectura literal de RN16: un producto con variante única activa no ofrece "Agregar variante"; si se cargó por error, se inactiva (CU-20) y se agrega la correcta.
 - **Relacionado con:** RN16, RF-CAT-10, DEC-009, `docs/09-interfaz-usuario.md`
+
+---
+
+### DEC-011 — Asignación y reposición de stock en una pantalla propia (UI-05)
+
+- **Fecha:** 2026-12-03
+- **Estado:** Cerrada
+- **Participantes:** Usuario (responsable del análisis y coordinación del proyecto)
+- **Contexto:** Al preparar la ficha UI-05 surgieron tres puntos: si la asignación de cantidades debía resolverse dentro del formulario de producto (UI-03) o en una pantalla aparte; cómo registrar la llegada de mercadería de una variante que ya tiene cantidad, algo que ningún requisito contemplaba (la asignación es solo para variantes sin cantidad, y la corrección exigía ingresar el total); y cuál es la lista de motivos de corrección que RN19 y RF-STK-13 dejaban pendiente.
+- **Decisión:**
+  - **UI-03 y UI-05 se mantienen separadas.** UI-03 define qué variantes existen; UI-05 cuántas hay de cada una. Al guardar un alta o nuevas variantes, UI-03 ofrece "Asignar cantidades ahora", que va directo a UI-05 con un toque; también se puede hacer después desde UI-02.
+  - **Asignar varias variantes:** campo por variante, atajo "Misma cantidad para todas" y edición individual. Las filas vacías quedan "Sin cantidad asignada"; el cero es válido.
+  - **La reposición de una variante existente es una corrección.** Al corregir se puede indicar la cantidad final o sumar o restar unidades (RF-STK-22); el sistema muestra el resultado y no permite que sea menor a cero. En "Sumar" se propone el motivo "Reposición de mercadería". La acción de UI-02 se llama "Corregir o reponer stock".
+  - **Motivos de corrección (lista cerrada, sin texto libre):** Conteo físico, Error de carga, Mercadería dañada o perdida, Reposición de mercadería y Otro.
+- **Alternativas consideradas:**
+  - Ingresar las cantidades dentro de UI-03: descartada porque tipear una cantidad por variante es lo mismo en ambas pantallas y, en cambio, sumaría un formulario por talle a una pantalla que ya tiene los datos del producto y el generador de variantes.
+  - Una acción propia de "Reponer", separada de la corrección: descartada para no duplicar la pantalla ni crear un segundo mecanismo para modificar cantidades.
+  - Dejar la corrección solo con la cantidad final: descartada porque obliga a calcular el total en cada reposición y deja espacio a errores de cuenta.
+  - Motivo "Devolución" en lugar de "Otro": descartado porque no hay evidencia de que ocurra y una devolución de una venta también afecta las ventas registradas, no solo el stock. Si se devuelve toda una venta corresponde anularla (CU-13). El caso de la devolución parcial o el cambio de talle, si resultara frecuente, se trata como un requisito del módulo de ventas.
+  - Quitar "Otro" para no tener un motivo comodín: descartado porque obliga a elegir el motivo menos malo y ensucia el historial.
+- **Consecuencias:** Se modifican RF-STK-06, la sección 4.1 de requisitos, HU-04, CU-04 (nueva excepción E8), las fichas UI-02 y UI-03, el inventario y el mapa de navegación; se agrega RF-STK-22 y la ficha UI-05. El historial de correcciones (UI-06) incluirá las reposiciones, por lo que su ficha debe contemplarlo. Queda anotado consultar a Silvia cómo trata las devoluciones y los cambios. El ajuste del nombre de la acción de UI-02 debe sumarse al ajuste del wireframe UI-02 de Gabi.
+- **Relacionado con:** HU-03, HU-04, CU-03, CU-04, RN19, RN20, RF-STK-22, DEC-009, DEC-010, `docs/09-interfaz-usuario.md`

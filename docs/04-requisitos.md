@@ -70,7 +70,7 @@ ser verificados posteriormente mediante casos de prueba o casos de uso.
 | RF-STK-03 | El sistema deberá permitir registrar una cantidad disponible para cada variante. |
 | RF-STK-04 | El sistema deberá identificar una variante mediante la combinación de los atributos aplicables a su producto: talle, color, género y estampado. |
 | RF-STK-05 | El sistema deberá conservar una variante con cantidad cero para que pueda ser consultada como agotada. |
-| RF-STK-06 | El sistema deberá permitir corregir manualmente la cantidad disponible de una variante cuando existan diferencias con el stock físico. |
+| RF-STK-06 | El sistema deberá permitir corregir manualmente la cantidad disponible de una variante cuando existan diferencias con el stock físico, incluida la llegada de mercadería de una variante ya cargada. |
 | RF-STK-07 | El sistema deberá impedir que la cantidad disponible de una variante sea inferior a cero. |
 | RF-STK-08 | El sistema deberá mostrar la cantidad disponible junto con la identificación del producto y de la variante. |
 | RF-STK-09 | El sistema deberá mantener asociada la temporada del producto a todas sus variantes, sin permitir temporadas diferentes dentro del mismo producto. |
@@ -86,6 +86,7 @@ ser verificados posteriormente mediante casos de prueba o casos de uso.
 | RF-STK-19 | El sistema deberá permitir acceder al historial de correcciones de una variante desde su consulta de stock. |
 | RF-STK-20 | El sistema no deberá permitir modificar ni eliminar registros del historial de correcciones. |
 | RF-STK-21 | El sistema no deberá permitir asignar ni corregir la cantidad de una variante inactiva. |
+| RF-STK-22 | Al corregir la cantidad de una variante, el sistema deberá permitir indicarla como cantidad final o como unidades a sumar o restar a la cantidad actual, y deberá mostrar el resultado antes de confirmar. |
 
 ### Módulo BUS — Búsqueda y consulta
 
@@ -242,6 +243,7 @@ la validación del MVP.
 - Una persona podrá generar nuevas ventas fiadas aunque mantenga deuda activa.
 - La fecha de ventas y pagos será la fecha actual del sistema.
 - El motivo obligatorio de stock aplica únicamente a la corrección de una cantidad ya existente; la asignación de cantidad a un producto o variante nueva no requiere motivo.
+- La llegada de mercadería de una variante que ya tiene cantidad se registra como una corrección: se indican las unidades a sumar, el resultado nunca puede ser inferior a cero (RF-STK-07) y el motivo propuesto es "Reposición de mercadería" (DEC-011). Así queda en el historial y no hay un segundo mecanismo para modificar cantidades.
 - Las variantes no se eliminan: una variante cargada por error o que se deja de vender se inactiva, conserva su cantidad e historial y puede reactivarse (DEC-009).
 - Un producto que no requiere alguno de los atributos talle, género o color se registra con una única variante y ese atributo toma el valor "No aplica" (RN16). Si hay que distinguir colores, se registran productos distintos (DEC-010).
 
