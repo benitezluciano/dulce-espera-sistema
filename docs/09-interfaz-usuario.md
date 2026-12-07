@@ -153,7 +153,7 @@ interacciones y justifica las decisiones con el contexto real de uso.
 
 **Casos de uso asociados:** CU-05, CU-06
 
-**Wireframe:** Pendiente; guardar en `diagramas/wireframes/01-buscar-stock.png`.
+**Wireframe:** Elaborado en Figma (enlace en `diagramas/wireframes/wireframe.md`).
 
 **Navegación:** Viene de la navegación inferior (Buscar); va al detalle de producto (UI-02).
 
@@ -229,7 +229,7 @@ por nombre y operarse cómodamente desde el celular.
 **Casos de uso asociados:** CU-03, CU-04, CU-18, CU-19, CU-20 (CU-05 como origen)
 
 **Wireframe:** Elaborado en Figma (enlace en `diagramas/wireframes/wireframe.md`);
-pendiente de ajuste por la inactivación de variantes (DEC-009).
+pendiente de ajuste por el nombre de la acción de stock (DEC-011).
 
 **Navegación:** Viene de UI-01 (al tocar un resultado) y de UI-03 (tras guardar un
 producto). Va a UI-03 (editar producto, agregar variante), UI-05 (asignar,
@@ -322,7 +322,8 @@ depende de gestos como mantener presionado.
 **Casos de uso asociados:** CU-01 (registrar), CU-03 (agregar variante), CU-18
 (modificar datos)
 
-**Wireframe:** Pendiente; guardar como `diagramas/wireframes/03-alta-edicion-producto.png`.
+**Wireframe:** Elaborado en Figma (enlace en `diagramas/wireframes/wireframe.md`);
+pendiente de ajuste por el aviso de éxito hacia UI-05 (DEC-011).
 
 **Navegación:** Viene de Administración (UI-14, "Nuevo producto") y de UI-02
 ("Editar producto" y "Agregar variante"). Al guardar un alta o nuevas variantes,

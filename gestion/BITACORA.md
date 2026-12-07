@@ -1,3 +1,33 @@
+## 2026-12-03 — Sesión 10
+**Duración aprox.:** No registrada · **Quién:** Usuario con asistencia de Claude Code · **Registrada:** 2026-12-07
+
+- **Objetivo de la sesión:** Avanzar las fichas de UI: UI-04 (carga inicial de stock) y UI-05 (asignación y corrección de stock).
+- **Hecho:**
+  - Se conversó UI-04 sin redactar nada (DEC-008). La intención es que el responsable del análisis haga la primera carga (productos, variantes, cantidades y precio) para que Silvia después solo cargue lo nuevo. Se compararon dos caminos: cargar desde Google Sheets con un script de Apps Script, o construir una pantalla en la aplicación. Se recomendó el primero, y la decisión quedó en espera para investigarla.
+  - Se redactó la ficha UI-05 (asignar, corregir o reponer stock). Se agregó RF-STK-22; se ajustaron RF-STK-06, la sección 4.1 de requisitos, HU-04, CU-04 (nueva excepción E8), las fichas UI-02 y UI-03, el inventario, el mapa de navegación y el README.
+  - Se mergeó el PR #48 (ficha UI-05) y se borró la rama `docs/UI-05`, local y remota.
+  - Gabi entregó el wireframe de UI-03 y la actualización de UI-01 y UI-02 (PR #46). Se actualizó el estado del wireframe en las fichas UI-01 a UI-03.
+  - Se redactaron los textos de dos sub-issues de #29: ficha UI-05, y wireframe UI-05 con los ajustes de UI-02 y UI-03 para Gabi.
+  - Se preparó una guía, local y fuera del repositorio, para validar las pantallas con Silvia.
+- **Decidido:** (ver DECISIONES.md)
+  - DEC-011 — Asignación y reposición de stock en una pantalla propia (UI-05), reposición como corrección y lista de motivos.
+- **Cerrado:**
+  - Ficha UI-05.
+  - Lista de motivos de corrección de stock.
+  - Wireframes de UI-01 a UI-03 (les falta el ajuste por DEC-011 en UI-02 y UI-03).
+- **Pendiente / abierto:**
+  - Decidir cómo se hace la carga inicial y, según eso, redactar o quitar UI-04.
+  - Crear los sub-issues de UI-05, si aún no existen, y registrar sus números en `ESTADO.md`.
+  - Preguntar a Silvia cómo trata las devoluciones y los cambios.
+  - Definir la lista de motivos de anulación.
+- **Problemas o aprendizajes:**
+  - Había un vacío en los requisitos: estaban la primera asignación y la corrección por diferencias, pero no la llegada de mercadería de una variante que ya tenía cantidad.
+  - La diferencia entre UI-03 y UI-05 no era evidente; quedó clara al separar qué variantes existen (UI-03) de cuántas hay de cada una (UI-05).
+- **Próximo paso:** Definir el mecanismo de la carga inicial antes de redactar UI-04.
+- **Dudas para retomar:** Carga desde Google Sheets o desde la aplicación.
+
+---
+
 ## 2026-11-24 — Sesión 9
 **Duración aprox.:** No registrada · **Quién:** Usuario con asistencia de Claude Code
 
