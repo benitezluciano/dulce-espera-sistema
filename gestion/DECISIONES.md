@@ -165,6 +165,7 @@
   - "No aplica" por atributo, con variantes que se multiplican por los atributos que sí aplican: descartada porque no hay necesidad real de controlar por separado esos productos y exigiría reescribir RN16 y RF-CAT-10.
   - Alta de valores solo en el apartado de Catálogos: descartada porque obliga a salir del formulario y puede perder los datos ya ingresados, justo cuando aparecen colores o estampados nuevos en cada reposición.
   - Permitir precio cero: descartada para evitar productos vendibles sin precio.
+- **Actualización:** el menú de Administración quedó con dos entradas (DEC-012).
 - **Consecuencias:** Se modifican RF-CAT-02, RF-CAT-07, RNF-04, la sección 4.1 de requisitos, RN48 y los casos de uso CU-01 y CU-18. Una consecuencia de la lectura literal de RN16: un producto con variante única activa no ofrece "Agregar variante"; si se cargó por error, se inactiva (CU-20) y se agrega la correcta.
 - **Relacionado con:** RN16, RF-CAT-10, DEC-009, `docs/09-interfaz-usuario.md`
 
@@ -189,3 +190,25 @@
   - Quitar "Otro" para no tener un motivo comodín: descartado porque obliga a elegir el motivo menos malo y ensucia el historial.
 - **Consecuencias:** Se modifican RF-STK-06, la sección 4.1 de requisitos, HU-04, CU-04 (nueva excepción E8), las fichas UI-02 y UI-03, el inventario y el mapa de navegación; se agrega RF-STK-22 y la ficha UI-05. El historial de correcciones (UI-06) incluirá las reposiciones, por lo que su ficha debe contemplarlo. Queda anotado consultar a Silvia cómo trata las devoluciones y los cambios. El ajuste del nombre de la acción de UI-02 debe sumarse al ajuste del wireframe UI-02 de Gabi.
 - **Relacionado con:** HU-03, HU-04, CU-03, CU-04, RN19, RN20, RF-STK-22, DEC-009, DEC-010, `docs/09-interfaz-usuario.md`
+
+---
+
+### DEC-012 — La carga inicial se hace una sola vez desde la planilla, no desde una pantalla
+
+- **Fecha:** 2026-12-08
+- **Estado:** Cerrada
+- **Participantes:** Usuario (responsable del análisis y coordinación del proyecto)
+- **Contexto:** El inventario de pantallas preveía UI-04 para que la propietaria subiera una planilla. En la práctica, la primera carga la hará el responsable de la implementación, para que Silvia empiece con sus productos ya cargados y después solo registre lo nuevo con UI-03. Además, DEC-006 reserva la aplicación a la cuenta de Silvia.
+- **Decisión:**
+  - **La carga se hace desde Google Sheets** con un menú de Apps Script que valida e importa. UI-04 deja de ser una pantalla y el menú de Administración queda con dos entradas.
+  - **Una sola importación**, permitida solo si no hay productos registrados. La planilla puede completarse en varios días.
+  - **Los valores de catálogo se importan desde una pestaña "Listas".**
+  - **Una fila por variante.** Las filas con el mismo nombre, marca y categoría son un producto, y deben coincidir en precio, grupo y temporada.
+  - **La temporada es obligatoria** en todo producto, también en el alta desde la aplicación.
+- **Alternativas consideradas:**
+  - Pantalla de carga en la aplicación: descartada porque exige construir la subida del archivo, los errores y sus estados para algo que se usa una vez, y obliga a que quien carga entre a la aplicación.
+  - Cargar producto por producto con UI-03: descartada por el volumen (hasta unos 100 productos, cada uno con varias variantes).
+  - Escribir directo en las hojas de datos: descartada porque saltea las validaciones y la generación del código interno (ver `docs/10-alternativas-de-solucion.md`).
+  - Importar por tandas: descartada porque obliga a controlar duplicados contra lo ya cargado y no aporta nada, ya que la planilla puede completarse de a poco.
+- **Consecuencias:** Se crea `docs/11-carga-inicial.md` y cambian HU-01, HU-02, HU-16, CU-01, CU-02 (actor nuevo: responsable de la implementación), CU-18, RF-CAT-05, la ficha UI-03, el inventario y el mapa de navegación. RF-STK-10, RF-STK-11, RN21 y el alcance aprobado no cambian. Quien carga necesita permiso de edición sobre la planilla de Silvia. Antes de la carga hay que contar la mercadería y fijar una fecha de arranque; el script debe desarrollarse y probarse sobre una copia.
+- **Relacionado con:** DEC-006, DEC-010, HU-02, CU-02, RN21, `docs/11-carga-inicial.md`

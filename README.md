@@ -33,7 +33,8 @@ El sistema será de uso interno y no funcionará como una tienda online pública
 - Procesos AS-IS y TO-BE: diagramados (consulta de stock y venta).
 - Requisitos funcionales y no funcionales, reglas de negocio: completos.
 - Historias de usuario (20) y casos de uso (20): completos.
-- Diseño de interfaz: en elaboración (mapa de navegación, inventario de pantallas y fichas UI-01 a UI-03 y UI-05; wireframes pendientes).
+- Diseño de interfaz: en elaboración (mapa de navegación, inventario de pantallas, fichas UI-01 a UI-03 y UI-05, y wireframes de UI-01 a UI-03).
+- Carga inicial de stock: especificada; el script todavía no está desarrollado.
 - Modelo de datos: pendiente.
 - Implementación del MVP: próxima etapa.
 
@@ -64,6 +65,7 @@ Mi participación incluye:
 - [Modelo de datos](docs/08-modelo-de-datos.md)
 - [Diseño de interfaz](docs/09-interfaz-usuario.md)
 - [Alternativas de solución](docs/10-alternativas-de-solucion.md)
+- [Carga inicial de stock](docs/11-carga-inicial.md)
 
 ## Enfoque de implementación
 

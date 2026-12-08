@@ -9,12 +9,13 @@
 | Actor | Tipo | Descripción |
 |-------|------|-------------|
 | Propietaria (Silvia) | Principal | Única usuaria del sistema. Administra el catálogo y el stock, consulta disponibilidad, registra ventas, ventas fiadas, pagos y anulaciones. |
+| Responsable de la implementación | Principal (solo CU-02) | Prepara y ejecuta la carga inicial desde la planilla antes de que el sistema entre en uso. No utiliza la aplicación. |
 
 No hay actores secundarios en el MVP: WhatsApp e Instagram son canales externos que no interactúan con el sistema, y las personas con ventas fiadas no acceden a él.
 
 ## 2. Convenciones
 
-- Todos los casos de uso presuponen que la propietaria accedió al sistema con su cuenta (RNF-08) y que lo utiliza con conexión a internet (RNF-01).
+- Todos los casos de uso presuponen que la propietaria accedió al sistema con su cuenta (RNF-08) y que lo utiliza con conexión a internet (RNF-01), salvo CU-02, que se ejecuta desde la planilla.
 - Los casos de uso se derivan de las historias de usuario. La numeración CU coincide con la de las HU, excepto en CU-09, que se nombra por la acción de negocio (registrar una venta fiada).
 - Los valores de rendimiento son cualitativos y se precisarán durante el diseño o el piloto, como indican los requisitos no funcionales.
 
@@ -23,7 +24,7 @@ No hay actores secundarios en el MVP: WhatsApp e Instagram son canales externos 
 | CU | Nombre | HU | Requisitos principales | Reglas de negocio |
 |----|--------|----|------------------------|-------------------|
 | CU-01 | Registrar un producto con sus variantes | HU-01 | RF-CAT-01 a 10 | RN13, RN15, RN16, RN18 |
-| CU-02 | Cargar el stock inicial mediante una planilla | HU-02 | RF-STK-01, 02, 10, 11, 12 | RN21 |
+| CU-02 | Cargar el stock inicial mediante una planilla | HU-02 | RF-STK-01, 02, 10, 11, 12 | RN13, RN15, RN16, RN18, RN21, RN43, RN48 |
 | CU-03 | Asignar stock a un producto o variante nueva | HU-03 | RF-STK-02, 03, 12; RF-CAT-28 | RN18, RN47 |
 | CU-04 | Corregir manualmente el stock | HU-04 | RF-STK-06, 07, 13, 14, 15, 21, 22 | RN19, RN20, RN46 |
 | CU-05 | Buscar productos combinando filtros | HU-05 | RF-BUS-01 a 07, 09 a 13 | RN04 |
@@ -55,7 +56,7 @@ No hay actores secundarios en el MVP: WhatsApp e Instagram son canales externos 
 - CU-18 parte de un producto encontrado con CU-05 (incluido el filtro de inactivos) y condiciona a CU-07 y CU-09, que solo ofrecen productos activos.
 - CU-19 se puede iniciar desde la consulta de una variante (CU-05) y permite revisar lo registrado por CU-04.
 - CU-20 parte de una variante vista en el detalle de un producto encontrado con CU-05, y condiciona a CU-03, CU-04, CU-07 y CU-09: una variante inactiva no admite asignación ni corrección de stock ni se ofrece en ventas, y CU-03 ofrece reactivarla cuando se intenta agregar su misma combinación.
-- CU-16 y CU-17 mantienen los valores de referencia que necesitan CU-01 y CU-02; CU-16 puede derivar en CU-17 cuando el nombre ingresado coincide con un valor desactivado.
+- CU-16 y CU-17 mantienen los valores de referencia que necesita CU-01 (CU-02 los incorpora desde la propia planilla); CU-16 puede derivar en CU-17 cuando el nombre ingresado coincide con un valor desactivado.
 
 ---
 
@@ -86,7 +87,7 @@ No hay actores secundarios en el MVP: WhatsApp e Instagram son canales externos 
 
 | # | Situación | Respuesta del sistema |
 |---|-----------|-----------------------|
-| E1 | Falta el nombre, la categoría o el precio. | Indica los datos faltantes y no permite confirmar la carga. |
+| E1 | Falta el nombre, la categoría, la temporada o el precio. | Indica los datos faltantes y no permite confirmar la carga. |
 | E2 | El precio no es un número mayor a cero. | Informa el error y solicita corregirlo. |
 | E3 | La combinación de atributos de una variante ya fue definida en el mismo producto. | Informa que la variante está duplicada y no la agrega. |
 | E4 | Se intenta guardar un producto sin ninguna variante. | Indica que debe definirse al menos una variante (con "No aplica" si corresponde). |
@@ -108,35 +109,36 @@ No hay actores secundarios en el MVP: WhatsApp e Instagram son canales externos 
 |-------|---------|
 | Identificador | CU-02 |
 | Nombre | Cargar el stock inicial mediante una planilla |
-| Descripción | La propietaria incorpora de una sola vez el inventario inicial (productos, variantes y cantidades) mediante una planilla con formato definido, que el sistema valida antes de incorporar cualquier dato. |
-| Actores | Principal: Propietaria / Secundario: Ninguno |
-| Precondiciones | La propietaria accedió al sistema. Existen cargados los valores de referencia (categorías, temporadas, talles, géneros, colores), administrados en CU-16 y CU-17. Dispone de la planilla completada con el formato definido. |
-| Postcondiciones | Éxito: todos los productos y variantes de la planilla quedan registrados con su cantidad disponible. Fallo: no se incorpora ningún dato al inventario. |
+| Descripción | La persona responsable de la implementación incorpora de una sola vez el inventario existente (valores de catálogo, productos, variantes y cantidades) desde la planilla de carga, mediante un menú de la planilla de Google Sheets y no desde la aplicación. El formato se especifica en [`11-carga-inicial.md`](./11-carga-inicial.md). |
+| Actores | Principal: Responsable de la implementación / Secundario: Ninguno |
+| Precondiciones | Tiene permiso de edición sobre la planilla. Completó las pestañas "Listas" y "Carga inicial" con el formato definido. No hay productos registrados. |
+| Postcondiciones | Éxito: los valores de catálogo, los productos y sus variantes quedan registrados con su cantidad disponible. Fallo: no se incorpora ningún dato. |
 
 ### Secuencia normal
 
 | # | Acción (actor) | Reacción (sistema) |
 |---|----------------|--------------------|
-| 1 | Elige la opción de carga inicial de stock. | Muestra el formato definido de la planilla y la opción de cargarla. |
-| 2 | Carga la planilla completada. | Valida estructura, valores permitidos, datos obligatorios y variantes repetidas, sin incorporar todavía nada al inventario. |
-| 3 | — | Muestra el resultado de la validación: cantidad de productos y variantes detectados, sin errores. |
-| 4 | Revisa el resumen y confirma la carga. | Incorpora los productos, las variantes y sus cantidades, y genera el código interno de cada producto. |
-| 5 | — | Informa que la carga finalizó e indica que los productos faltantes pueden completarse luego desde la interfaz (CU-01 y CU-03). |
+| 1 | Elige "Validar" en el menú de carga inicial. | Valida estructura, valores permitidos, datos obligatorios, coherencia entre las filas de cada producto y variantes repetidas, sin incorporar nada. |
+| 2 | — | Informa la cantidad de productos, variantes y unidades detectados, sin errores. |
+| 3 | Elige "Importar". | Vuelve a validar, muestra el resumen y solicita confirmación. |
+| 4 | Confirma la importación. | Incorpora los valores de catálogo, los productos, las variantes y sus cantidades, y genera el código interno de cada producto. |
+| 5 | — | Informa que la carga finalizó. Los productos faltantes se completan luego desde la aplicación (CU-01 y CU-03). |
 
 ### Excepciones
 
 | # | Situación | Respuesta del sistema |
 |---|-----------|-----------------------|
 | E1 | La planilla no respeta el formato definido (columnas faltantes o distintas). | Informa que el formato no es válido y no procesa la planilla. |
-| E2 | La planilla contiene errores en algunas filas (datos faltantes, valores no permitidos, cantidades inválidas o variantes repetidas). | Muestra la lista de errores indicando fila y motivo, y no incorpora ningún dato. |
+| E2 | La planilla contiene errores (datos faltantes, valores no permitidos, precios o cantidades inválidos, datos distintos entre filas de un mismo producto o variantes repetidas). | Lista los errores indicando fila y motivo, y no incorpora ningún dato. |
 | E3 | La planilla está vacía. | Informa que no hay datos para cargar. |
-| E4 | La propietaria cancela antes de confirmar. | No incorpora ningún dato al inventario. |
-| E5 | Se pierde la conexión durante la incorporación. | Informa el error y no deja datos parciales incorporados. |
+| E4 | La persona responsable cancela antes de confirmar. | No incorpora ningún dato. |
+| E5 | La importación se interrumpe (pérdida de conexión o límite de ejecución). | Informa el error y deshace lo escrito, sin dejar datos parciales. |
+| E6 | Ya hay productos registrados. | No permite importar, para no duplicar el inventario. |
 
 | Campo | Detalle |
 |-------|---------|
-| Rendimiento | Validación e incorporación sin bloqueos prolongados para el volumen de un local pequeño; tiempo a definir. |
-| Frecuencia | Una sola vez, al iniciar el uso del sistema. |
+| Rendimiento | Debe completarse dentro del límite de ejecución de Apps Script (6 minutos) para un volumen estimado de hasta 100 productos. |
+| Frecuencia | Una sola vez, antes de empezar a usar el sistema. |
 | Importancia | Alta: evita cargar cada variante a mano. |
 | Urgencia | Alta: es previa a la primera prueba en entorno real. |
 
@@ -706,7 +708,7 @@ No hay actores secundarios en el MVP: WhatsApp e Instagram son canales externos 
 |-------|---------|
 | Rendimiento | Alta y consulta inmediatas; valor objetivo a definir. |
 | Frecuencia | Alta durante la puesta en marcha; luego esporádica, cuando aparece un color, estampado o talle nuevo. |
-| Importancia | Alta: es precondición de CU-01 y CU-02. |
+| Importancia | Alta: es precondición de CU-01. |
 | Urgencia | Alta: debe estar disponible antes de cargar productos. |
 
 ---
@@ -780,7 +782,7 @@ No hay actores secundarios en el MVP: WhatsApp e Instagram son canales externos 
 
 | # | Situación | Respuesta del sistema |
 |---|-----------|-----------------------|
-| E1 | Falta el nombre o el precio no es un número mayor a cero. | Indica el error y no permite confirmar el cambio. |
+| E1 | Falta el nombre o la temporada, o el precio no es un número mayor a cero. | Indica el error y no permite confirmar el cambio. |
 | E2 | No se modificó ningún dato. | Informa que no hay cambios y no guarda nada. |
 | E3 | Se inactiva un producto con stock disponible. | Advierte la cantidad existente y solicita una confirmación explícita antes de inactivarlo. |
 | E4 | Se intenta inactivar un producto ya inactivo o reactivar uno ya activo. | No ofrece esa acción e informa el estado actual. |

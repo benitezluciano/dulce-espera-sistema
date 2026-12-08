@@ -17,7 +17,7 @@ _Cada historia debe incluir formato clásico, criterios de aceptación y validac
 2. Dado que el producto tiene variantes, puedo definir talle, color y género para cada una.
 3. Dado que un atributo no aplica al producto, el sistema permite usar "No aplica" en la variante única.
 4. Dado que guardo el producto, el sistema genera automáticamente su código interno único.
-5. Dado que intento guardar sin nombre, sin categoría o con un precio que no sea mayor a cero, el sistema no permite confirmar la carga.
+5. Dado que intento guardar sin nombre, sin categoría, sin temporada o con un precio que no sea mayor a cero, el sistema no permite confirmar la carga.
 
 ### Validación INVEST
 
@@ -36,23 +36,24 @@ _Cada historia debe incluir formato clásico, criterios de aceptación y validac
 
 | Campo | Detalle |
 |-------|---------|
-| Historia | Como propietaria, quiero cargar el stock inicial de mis productos mediante una planilla, para no tener que ingresar cada variante manualmente una por una. |
+| Historia | Como responsable de la implementación, quiero cargar de una sola vez el inventario existente desde una planilla validada, para que la propietaria empiece a usar el sistema con sus productos ya cargados y solo tenga que registrar lo nuevo. |
 | Módulo | STK |
 | Requisitos relacionados | RF-STK-01, RF-STK-02, RF-STK-10, RF-STK-11, RF-STK-12 |
 
 ### Criterios de aceptación
 
-1. Dado que subo una planilla con el formato definido, el sistema valida sus datos antes de incorporarlos al inventario.
-2. Dado que la planilla tiene errores, el sistema me informa cuáles son antes de cargar cualquier dato.
-3. Dado que la planilla no contempla todos mis productos, puedo completar los faltantes posteriormente desde la interfaz.
-4. Dado que la carga se confirma, cada variante queda registrada con su cantidad disponible.
+1. Dado que completé la planilla con el formato definido, el sistema valida todos sus datos antes de incorporar alguno.
+2. Dado que la planilla tiene errores, el sistema me informa la fila y el motivo de cada uno y no incorpora ningún dato.
+3. Dado que la planilla es válida y confirmo la importación, quedan registrados los valores de catálogo, los productos con su código interno, sus variantes y las cantidades.
+4. Dado que ya hay productos registrados, el sistema no permite importar, para evitar duplicados.
+5. Dado que la planilla no contempla todos los productos, los faltantes se pueden completar después desde la interfaz.
 
 ### Validación INVEST
 
 | Criterio | ¿Se cumple? | Observación |
 |----------|-------------|-------------|
-| Independiente | Sí (con dependencia natural) | Requiere que los productos ya existan (HU-01), pero no depende de otra historia de stock. |
-| Negociable | Sí | El formato exacto de columnas se define en diseño (ver 4.2 de requisitos). |
+| Independiente | Sí | No requiere que existan productos ni valores de catálogo: la importación los crea. |
+| Negociable | Sí | El formato de la planilla ([`11-carga-inicial.md`](./11-carga-inicial.md)) puede ajustarse tras la prueba previa. |
 | Valiosa | Sí | Evita una carga manual tediosa; resuelve un dolor real de arranque. |
 | Estimable | Sí | Alcance acotado. |
 | Pequeña | Sí | Es la carga inicial, separada de la asignación posterior y de la corrección recurrente. |
@@ -447,9 +448,9 @@ _Cada historia debe incluir formato clásico, criterios de aceptación y validac
  
 | Criterio | ¿Se cumple? | Observación |
 |----------|-------------|-------------|
-| Independiente | Sí | Es previa a HU-01 y HU-02, pero no depende de ninguna historia. |
+| Independiente | Sí | Es previa a HU-01, pero no depende de ninguna historia. |
 | Negociable | Sí | Puede resolverse con una lista simple por catálogo; el diseño se define en UI. |
-| Valiosa | Sí | Sin valores de referencia no se pueden registrar productos ni importar la planilla inicial. |
+| Valiosa | Sí | Sin valores de referencia no se pueden registrar productos. |
 | Estimable | Sí | El comportamiento es el mismo para los siete catálogos. |
 | Pequeña | Sí | Cubre consulta y alta; la modificación y la desactivación se separan en HU-17. |
 | Verificable | Sí | Criterios objetivos. |

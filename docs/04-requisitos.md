@@ -36,7 +36,7 @@ ser verificados posteriormente mediante casos de prueba o casos de uso.
 | RF-CAT-02 | El sistema deberá permitir registrar, de forma opcional, la marca del producto como texto libre. |
 | RF-CAT-03 | El sistema deberá generar automáticamente un código interno único para cada producto. |
 | RF-CAT-04 | El sistema deberá permitir registrar el nombre del producto. |
-| RF-CAT-05 | El sistema deberá permitir asociar una única temporada al producto. |
+| RF-CAT-05 | El sistema deberá requerir que cada producto tenga asociada una única temporada. |
 | RF-CAT-06 | El sistema deberá permitir asociar un grupo comercial al producto cuando corresponda. |
 | RF-CAT-07 | El sistema deberá permitir registrar un precio vigente para el producto, que deberá ser un número mayor a cero. |
 | RF-CAT-08 | El sistema deberá permitir crear múltiples variantes para un mismo producto. |
@@ -219,10 +219,10 @@ la validación del MVP.
 - El precio pertenece al producto y es común a sus variantes.
 - La marca es opcional y se registra como texto libre.
 - El precio vigente de un producto debe ser un número mayor a cero.
-- La temporada pertenece al producto completo y es común a sus variantes.
+- La temporada es obligatoria, pertenece al producto completo y es común a sus variantes.
 - Los productos sin talle, género o color tendrán una variante única con esos atributos como "No aplica".
 - Los productos se marcarán como inactivos en lugar de eliminarse.
-- La carga inicial del stock se realizará mediante una planilla validada.
+- La carga inicial del stock se realizará mediante una planilla validada, una única vez y desde la planilla de Google Sheets, sin pantalla en la aplicación (DEC-012, [`11-carga-inicial.md`](./11-carga-inicial.md)).
 - Las correcciones manuales de stock requerirán un motivo seleccionado de una lista de opciones simples.
 - Se conservará un historial de las correcciones manuales de stock.
 - No se confirmarán ventas cuya cantidad supere el stock disponible.
@@ -249,5 +249,4 @@ la validación del MVP.
 
 ### 4.2. Alcance pendiente del módulo de stock
 
-- Definir durante el diseño qué columnas tendrá la planilla y cuáles serán sus valores permitidos.
 - Definir durante el diseño la pantalla o consulta desde la que se visualizará el historial de correcciones.
