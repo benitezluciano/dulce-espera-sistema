@@ -1,3 +1,25 @@
+## 2026-12-08 — Sesión 12
+**Duración aprox.:** No registrada · **Quién:** Usuario con asistencia de Claude Code
+
+- **Objetivo de la sesión:** Redactar la ficha UI-06 (historial de correcciones).
+- **Hecho:**
+  - Se conversaron los puntos abiertos antes de redactar (DEC-008): el acceso al historial completo y el filtro por motivo.
+  - Se redactó la ficha UI-06 y se ajustaron RF-STK-18, las secciones 4 y 4.1 de requisitos, HU-04, HU-19, CU-19, la ficha UI-02, el inventario, el mapa de navegación y el README.
+- **Decidido:** (ver DECISIONES.md)
+  - DEC-013 — Acceso al historial desde Administración y desde cada variante, y filtro por motivo.
+- **Cerrado:**
+  - Ficha UI-06.
+  - Pendiente 4.2 de requisitos (desde dónde se consulta el historial).
+- **Pendiente / abierto:**
+  - Asignar a Gabi el diseño de UI-06.
+  - Reflejar en el modelo de datos la fecha y hora de cada corrección.
+- **Problemas o aprendizajes:**
+  - HU-19 y CU-19 daban por hecho un acceso al historial completo que ninguna pantalla ofrecía.
+- **Próximo paso:** Ficha UI-07 (Administración de catálogos).
+- **Dudas para retomar:** Si las tareas de Gabi se siguen llamando "Wireframe", dado que entrega pantallas de alta fidelidad.
+
+---
+
 ## 2026-12-08 — Sesión 11
 **Duración aprox.:** No registrada · **Quién:** Usuario con asistencia de Claude Code
 
