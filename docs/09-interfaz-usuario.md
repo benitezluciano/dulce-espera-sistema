@@ -87,7 +87,6 @@ flowchart TD
     AK -->|Asignar cantidades ahora| E
     AI --> AL[Catálogos]
     AL --> AM[Consultar y mantener valores]
-    AI --> AN[Carga inicial de stock]
 ```
 
 El sistema no tiene pantalla de inicio de sesión propia (DEC-006, RNF-08): el
@@ -103,7 +102,7 @@ estado transversal.
 | UI-01 | Buscar: inicio, filtros y resultados | HU-05, HU-06 | CU-05, CU-06 | Pantalla inicial; filtros y orden de stock bajo reutilizan el buscador. |
 | UI-02 | Detalle de producto y variantes | HU-03, HU-04, HU-18, HU-19, HU-20 | CU-03, CU-04, CU-18, CU-19, CU-20 | Acceso desde resultados; muestra cantidades y acciones disponibles, incluida la inactivación de variantes. |
 | UI-03 | Alta y edición de producto | HU-01, HU-03, HU-18 | CU-01, CU-03, CU-18 | Datos generales y variantes en secciones diferenciadas; también agrega variantes a un producto existente. |
-| UI-04 | Carga inicial de stock | HU-02 | CU-02 | Selección de archivo, validación, resumen de errores y confirmación. |
+| UI-04 | Carga inicial de stock (no es una pantalla) | HU-02 | CU-02 | Se hace una única vez desde la planilla, con un menú de Apps Script ([11-carga-inicial.md](./11-carga-inicial.md), DEC-012). El ID se conserva para no renumerar. |
 | UI-05 | Asignación, corrección y reposición de stock | HU-03, HU-04 | CU-03, CU-04 | Una pantalla con dos modos: asignar cantidades a varias variantes sin cantidad (sin motivo) y corregir o reponer una variante (con motivo y resumen antes/después). |
 | UI-06 | Historial de correcciones | HU-19 | CU-19 | Consulta ordenada, filtrable y de solo lectura. |
 | UI-07 | Administración de catálogos | HU-16, HU-17 | CU-16, CU-17 | Selección de catálogo y mantenimiento de valores en una sección administrativa. |
@@ -113,7 +112,7 @@ estado transversal.
 | UI-11 | Cuenta corriente del Cliente | HU-10 | CU-10 | Búsqueda, saldo e historial de ventas fiadas y pagos. |
 | UI-12 | Datos del Cliente | HU-11 | CU-11 | Edición accesible desde la cuenta corriente. |
 | UI-13 | Registrar pago | HU-12 | CU-12 | Formulario desde la cuenta corriente y resumen antes de confirmar. |
-| UI-14 | Administración: menú | — | — | Menú de tres entradas: Nuevo producto (UI-03), Catálogos (UI-07) y Carga inicial de stock (UI-04). No resuelve ningún CU por sí misma; solo da acceso. Los productos existentes se editan desde UI-01 y UI-02. |
+| UI-14 | Administración: menú | — | — | Menú de dos entradas: Nuevo producto (UI-03) y Catálogos (UI-07). No resuelve ningún CU por sí misma; solo da acceso. Los productos existentes se editan desde UI-01 y UI-02. |
 
 Las pantallas de carga, acceso no autorizado, estado vacío, ausencia de resultados, error de
 conexión, confirmación y éxito son estados transversales; no se consideran
@@ -427,8 +426,8 @@ catálogos (renombrar, ordenar, desactivar y reactivar) sigue en UI-07, según R
 
 **Formulario y criterios:**
 
-- Campos obligatorios: nombre, categoría, precio y al menos una variante (CU-01 E1
-  y E4). Opcionales: marca, grupo y estampado.
+- Campos obligatorios: nombre, categoría, temporada, precio y al menos una variante
+  (CU-01 E1 y E4). Opcionales: marca, grupo y estampado.
 - Precio: teclado numérico; debe ser un número mayor a cero (RN48, CU-01 E2,
   CU-18 E1).
 - Marca: texto libre; mientras se escribe se sugieren las marcas ya usadas para
@@ -628,6 +627,6 @@ campo activo.
 ### Fichas pendientes
 
 Continuar con UI-06 (Historial de correcciones) y el resto del inventario de la
-sección 4. La ficha UI-04 (Carga inicial de stock) se redactará cuando se defina
-cómo se hará la carga inicial. La pantalla UI-14 (menú de Administración) no tiene
-ficha propia por ahora: solo da acceso a UI-03, UI-04 y UI-07.
+sección 4. UI-04 no lleva ficha porque la carga inicial no es una pantalla; se
+especifica en [11-carga-inicial.md](./11-carga-inicial.md). La pantalla UI-14 (menú de
+Administración) no tiene ficha propia por ahora: solo da acceso a UI-03 y UI-07.

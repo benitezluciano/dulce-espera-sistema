@@ -1,3 +1,27 @@
+## 2026-12-08 — Sesión 11
+**Duración aprox.:** No registrada · **Quién:** Usuario con asistencia de Claude Code
+
+- **Objetivo de la sesión:** Definir la carga inicial de stock (UI-04), que había quedado en espera.
+- **Hecho:**
+  - Se conversaron los puntos abiertos antes de redactar (DEC-008): mecanismo de carga, cantidad de importaciones, valores de catálogo, formato de las filas y temporada.
+  - Se consultó la documentación de Google: cada ejecución de Apps Script admite hasta 6 minutos y los menús solo pueden crearse desde un script vinculado a la planilla.
+  - Se creó `docs/11-carga-inicial.md` y se ajustaron HU-01, HU-02, HU-16, CU-01, CU-02, CU-18, RF-CAT-05, las secciones 4.1 y 4.2 de requisitos, la ficha UI-03, el inventario, el mapa de navegación y el README.
+- **Decidido:** (ver DECISIONES.md)
+  - DEC-012 — La carga inicial se hace una sola vez desde la planilla, no desde una pantalla.
+- **Cerrado:**
+  - Mecanismo y formato de la carga inicial (columnas y valores permitidos).
+- **Pendiente / abierto:**
+  - Desarrollar y probar el script de carga.
+  - Planificar el conteo de mercadería y la fecha de arranque.
+  - Sumar la temporada obligatoria al ajuste del wireframe UI-03 de Gabi.
+- **Problemas o aprendizajes:**
+  - Preguntar quién va a hacer la carga cambió el diseño: no hacía falta una pantalla para algo que se usa una vez y que no hace la propietaria.
+  - Aparecieron dos inconsistencias previas: HU-02 daba por existentes los productos que la planilla crea, y la temporada no figuraba entre los datos obligatorios aunque todo producto debe tenerla.
+- **Próximo paso:** Ficha UI-06 (Historial de correcciones).
+- **Dudas para retomar:** Ninguna nueva.
+
+---
+
 ## 2026-12-03 — Sesión 10
 **Duración aprox.:** No registrada · **Quién:** Usuario con asistencia de Claude Code · **Registrada:** 2026-12-07
 
