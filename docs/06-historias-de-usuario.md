@@ -110,7 +110,7 @@ _Cada historia debe incluir formato clásico, criterios de aceptación y validac
 | Criterio | ¿Se cumple? | Observación |
 |----------|-------------|-------------|
 | Independiente | Sí | Requiere que la variante ya tenga una cantidad asignada (HU-03), no depende de otra corrección. |
-| Negociable | Sí | La pantalla de historial puede ajustarse en diseño (ver 4.2 de requisitos). |
+| Negociable | Sí | La pantalla de historial se diseña aparte (ficha UI-06). |
 | Valiosa | Sí | Resuelve el dolor de fondo del proyecto: confiabilidad del stock. |
 | Estimable | Sí | Alcance acotado. |
 | Pequeña | Sí | Una sola acción correctiva, no mezcla con la carga ni con el alta inicial. |
@@ -529,7 +529,7 @@ _Cada historia debe incluir formato clásico, criterios de aceptación y validac
 ### Criterios de aceptación
  
 1. Dado que ingreso al historial, veo las correcciones ordenadas de la más reciente a la más antigua, con fecha, producto, variante, cantidad anterior, cantidad nueva y motivo.
-2. Dado que filtro por producto o variante, o por fecha o período, veo únicamente las correcciones que cumplen todos los criterios seleccionados.
+2. Dado que filtro por producto o variante, por fecha o período o por motivo, veo únicamente las correcciones que cumplen todos los criterios seleccionados.
 3. Dado que consulto una variante desde la búsqueda de productos, puedo acceder directamente a su historial de correcciones.
 4. Dado que no hay correcciones registradas o ninguna cumple los criterios, el sistema me informa la situación.
 5. Dado que consulto el historial, no puedo modificar ni eliminar ninguna corrección.
@@ -538,7 +538,7 @@ _Cada historia debe incluir formato clásico, criterios de aceptación y validac
 | Criterio | ¿Se cumple? | Observación |
 |----------|-------------|-------------|
 | Independiente | Sí | Depende de que existan correcciones registradas (HU-04), no de otra historia de consulta. |
-| Negociable | Sí | Cierra el tema pendiente en 4.2 de requisitos; el diseño de la pantalla se define en UI. |
+| Negociable | Sí | El diseño de la pantalla se define en UI (ficha UI-06). |
 | Valiosa | Sí | Permite explicar diferencias de stock y hace efectiva la trazabilidad de RN20. |
 | Estimable | Sí | Es una consulta de solo lectura con alcance acotado. |
 | Pequeña | Sí | Un único objetivo: consultar correcciones, sin registrar ni modificar nada. |

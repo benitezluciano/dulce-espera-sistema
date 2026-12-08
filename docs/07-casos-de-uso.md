@@ -815,7 +815,7 @@ No hay actores secundarios en el MVP: WhatsApp e Instagram son canales externos 
 | # | Acción (actor) | Reacción (sistema) |
 |---|----------------|--------------------|
 | 1 | Elige consultar el historial de correcciones, o accede a él desde la consulta de una variante. | Muestra las correcciones ordenadas de la más reciente a la más antigua, con fecha, producto, variante, cantidad anterior, cantidad nueva y motivo. Si parte de una variante, muestra solo las suyas. |
-| 2 | Si lo necesita, filtra por producto o variante y por fecha o período. | Aplica únicamente los filtros seleccionados y muestra las correcciones que cumplen todos los criterios. |
+| 2 | Si lo necesita, filtra por producto o variante, por fecha o período y por motivo. | Aplica únicamente los filtros seleccionados y muestra las correcciones que cumplen todos los criterios. |
 | 3 | Revisa las correcciones. | Presenta la información solo para consulta, sin opciones para modificarla ni eliminarla. |
 
 ### Excepciones
@@ -824,7 +824,7 @@ No hay actores secundarios en el MVP: WhatsApp e Instagram son canales externos 
 |---|-----------|-----------------------|
 | E1 | Todavía no hay correcciones registradas. | Informa que no existen correcciones. |
 | E2 | Ninguna corrección cumple los filtros seleccionados. | Informa que no se encontraron coincidencias. |
-| E3 | La corrección corresponde a un producto inactivo. | La muestra igualmente, conservando su información. |
+| E3 | La corrección corresponde a un producto o una variante inactivos. | La muestra igualmente, conservando su información. |
 | E4 | Se pierde la conexión durante la consulta. | Informa que no se pudo obtener la información y permite reintentar. |
 
 | Campo | Detalle |
