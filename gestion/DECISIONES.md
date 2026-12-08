@@ -212,3 +212,21 @@
   - Importar por tandas: descartada porque obliga a controlar duplicados contra lo ya cargado y no aporta nada, ya que la planilla puede completarse de a poco.
 - **Consecuencias:** Se crea `docs/11-carga-inicial.md` y cambian HU-01, HU-02, HU-16, CU-01, CU-02 (actor nuevo: responsable de la implementación), CU-18, RF-CAT-05, la ficha UI-03, el inventario y el mapa de navegación. RF-STK-10, RF-STK-11, RN21 y el alcance aprobado no cambian. Quien carga necesita permiso de edición sobre la planilla de Silvia. Antes de la carga hay que contar la mercadería y fijar una fecha de arranque; el script debe desarrollarse y probarse sobre una copia.
 - **Relacionado con:** DEC-006, DEC-010, HU-02, CU-02, RN21, `docs/11-carga-inicial.md`
+- **Actualización:** el menú de Administración pasó a tener tres entradas (DEC-013).
+
+---
+
+### DEC-013 — Acceso al historial de correcciones y filtro por motivo (UI-06)
+
+- **Fecha:** 2026-12-08
+- **Estado:** Cerrada
+- **Participantes:** Usuario (responsable del análisis y coordinación del proyecto)
+- **Contexto:** HU-19 y CU-19 permiten consultar el historial completo, pero ninguna pantalla daba acceso a él: solo se llegaba desde una variante en UI-02. Además, al incluir las reposiciones (DEC-011), las diferencias de stock podían quedar tapadas entre ellas, y RF-STK-18 no permitía filtrar por motivo.
+- **Decisión:**
+  - **El historial se abre desde dos lugares:** una tercera entrada en Administración, "Historial de correcciones" (sin filtros), y "Ver historial" de una variante en UI-02 (filtrado por ella).
+  - **Se puede filtrar por motivo,** además de por producto o variante y por fecha o período.
+- **Alternativas consideradas:**
+  - Acceso solo desde la variante: descartada porque para ver todos los cambios habría que entrar por un producto cualquiera y quitar los filtros, un camino difícil de descubrir y de recordar en una consulta poco frecuente.
+  - Filtros sin motivo: descartada porque obliga a leer cada registro para apartar las reposiciones.
+- **Consecuencias:** Se modifican RF-STK-18, las secciones 4 y 4.1 de requisitos (se cierra el tema pendiente 4.2), HU-19, CU-19, el inventario, el mapa de navegación y la ficha UI-02; se agrega la ficha UI-06. El modelo de datos debe guardar la fecha y la hora de cada corrección.
+- **Relacionado con:** HU-19, CU-19, RF-STK-17 a RF-STK-20, RN20, DEC-011, DEC-012, `docs/09-interfaz-usuario.md`

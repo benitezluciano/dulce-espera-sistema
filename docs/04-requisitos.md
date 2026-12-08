@@ -82,7 +82,7 @@ ser verificados posteriormente mediante casos de prueba o casos de uso.
 | RF-STK-15 | El historial de correcciones deberá registrar como mínimo la fecha, la variante, la cantidad anterior, la cantidad nueva y el motivo seleccionado. |
 | RF-STK-16 | El sistema no deberá permitir confirmar una venta cuando la cantidad solicitada de una variante sea superior a su cantidad disponible. |
 | RF-STK-17 | El sistema deberá permitir consultar el historial de correcciones manuales de stock, ordenado de la más reciente a la más antigua. |
-| RF-STK-18 | El sistema deberá permitir filtrar el historial de correcciones por producto o variante y por fecha o período, combinando los criterios seleccionados. |
+| RF-STK-18 | El sistema deberá permitir filtrar el historial de correcciones por producto o variante, por fecha o período y por motivo, combinando los criterios seleccionados. |
 | RF-STK-19 | El sistema deberá permitir acceder al historial de correcciones de una variante desde su consulta de stock. |
 | RF-STK-20 | El sistema no deberá permitir modificar ni eliminar registros del historial de correcciones. |
 | RF-STK-21 | El sistema no deberá permitir asignar ni corregir la cantidad de una variante inactiva. |
@@ -212,7 +212,7 @@ la validación del MVP.
 | RNF-08 | El sistema deberá restringir el acceso mediante la autenticación de la cuenta de Google de la propietaria, sin pantalla de acceso propia, recomendándose activar la verificación en dos pasos en esa cuenta. |
 | RNF-09 | El sistema deberá generar copias de seguridad periódicas y automáticas de la información almacenada, independientes del historial de versiones nativo de la herramienta utilizada. |
 
-## 4. Decisiones confirmadas y temas pendientes
+## 4. Decisiones confirmadas
 
 ### 4.1. Decisiones confirmadas
 
@@ -225,6 +225,7 @@ la validación del MVP.
 - La carga inicial del stock se realizará mediante una planilla validada, una única vez y desde la planilla de Google Sheets, sin pantalla en la aplicación (DEC-012, [`11-carga-inicial.md`](./11-carga-inicial.md)).
 - Las correcciones manuales de stock requerirán un motivo seleccionado de una lista de opciones simples.
 - Se conservará un historial de las correcciones manuales de stock.
+- El historial de correcciones se consulta desde el menú de Administración y desde cada variante (DEC-013).
 - No se confirmarán ventas cuya cantidad supere el stock disponible.
 - La búsqueda deberá aceptar al menos un criterio y permitirá combinar criterios opcionales.
 - Los criterios seleccionados se aplicarán conjuntamente y los no seleccionados no restringirán los resultados.
@@ -246,7 +247,3 @@ la validación del MVP.
 - La llegada de mercadería de una variante que ya tiene cantidad se registra como una corrección: se indican las unidades a sumar, el resultado nunca puede ser inferior a cero (RF-STK-07) y el motivo propuesto es "Reposición de mercadería" (DEC-011). Así queda en el historial y no hay un segundo mecanismo para modificar cantidades.
 - Las variantes no se eliminan: una variante cargada por error o que se deja de vender se inactiva, conserva su cantidad e historial y puede reactivarse (DEC-009).
 - Un producto que no requiere alguno de los atributos talle, género o color se registra con una única variante y ese atributo toma el valor "No aplica" (RN16). Si hay que distinguir colores, se registran productos distintos (DEC-010).
-
-### 4.2. Alcance pendiente del módulo de stock
-
-- Definir durante el diseño la pantalla o consulta desde la que se visualizará el historial de correcciones.

@@ -87,6 +87,8 @@ flowchart TD
     AK -->|Asignar cantidades ahora| E
     AI --> AL[Catálogos]
     AL --> AM[Consultar y mantener valores]
+    AI --> F
+    F -->|Tocar un registro| D
 ```
 
 El sistema no tiene pantalla de inicio de sesión propia (DEC-006, RNF-08): el
@@ -104,7 +106,7 @@ estado transversal.
 | UI-03 | Alta y edición de producto | HU-01, HU-03, HU-18 | CU-01, CU-03, CU-18 | Datos generales y variantes en secciones diferenciadas; también agrega variantes a un producto existente. |
 | UI-04 | Carga inicial de stock (no es una pantalla) | HU-02 | CU-02 | Se hace una única vez desde la planilla, con un menú de Apps Script ([11-carga-inicial.md](./11-carga-inicial.md), DEC-012). El ID se conserva para no renumerar. |
 | UI-05 | Asignación, corrección y reposición de stock | HU-03, HU-04 | CU-03, CU-04 | Una pantalla con dos modos: asignar cantidades a varias variantes sin cantidad (sin motivo) y corregir o reponer una variante (con motivo y resumen antes/después). |
-| UI-06 | Historial de correcciones | HU-19 | CU-19 | Consulta ordenada, filtrable y de solo lectura. |
+| UI-06 | Historial de correcciones | HU-19 | CU-19 | Consulta de solo lectura, ordenada y filtrable por producto o variante, período y motivo; incluye las reposiciones. Se abre desde Administración y desde una variante en UI-02. |
 | UI-07 | Administración de catálogos | HU-16, HU-17 | CU-16, CU-17 | Selección de catálogo y mantenimiento de valores en una sección administrativa. |
 | UI-08 | Nueva venta | HU-07, HU-09 | CU-07, CU-09 | Flujo compartido que termina en cobro o en asociación a un Cliente. |
 | UI-09 | Listado y detalle de ventas | HU-15 | CU-15 | Filtros, estado, detalle y acceso a acciones disponibles. |
@@ -112,7 +114,7 @@ estado transversal.
 | UI-11 | Cuenta corriente del Cliente | HU-10 | CU-10 | Búsqueda, saldo e historial de ventas fiadas y pagos. |
 | UI-12 | Datos del Cliente | HU-11 | CU-11 | Edición accesible desde la cuenta corriente. |
 | UI-13 | Registrar pago | HU-12 | CU-12 | Formulario desde la cuenta corriente y resumen antes de confirmar. |
-| UI-14 | Administración: menú | — | — | Menú de dos entradas: Nuevo producto (UI-03) y Catálogos (UI-07). No resuelve ningún CU por sí misma; solo da acceso. Los productos existentes se editan desde UI-01 y UI-02. |
+| UI-14 | Administración: menú | — | — | Menú de tres entradas: Nuevo producto (UI-03), Catálogos (UI-07) e Historial de correcciones (UI-06). No resuelve ningún CU por sí misma; solo da acceso. Los productos existentes se editan desde UI-01 y UI-02. |
 
 Las pantallas de carga, acceso no autorizado, estado vacío, ausencia de resultados, error de
 conexión, confirmación y éxito son estados transversales; no se consideran
@@ -230,8 +232,9 @@ por nombre y operarse cómodamente desde el celular.
 **Wireframe:** Elaborado en Figma (enlace en `diagramas/wireframes/wireframe.md`);
 pendiente de ajuste por el nombre de la acción de stock (DEC-011).
 
-**Navegación:** Viene de UI-01 (al tocar un resultado) y de UI-03 (tras guardar un
-producto). Va a UI-03 (editar producto, agregar variante), UI-05 (asignar,
+**Navegación:** Viene de UI-01 (al tocar un resultado), de UI-03 (tras guardar un
+producto) y de UI-06 (al tocar un registro; en ese caso, volver regresa al
+historial). Va a UI-03 (editar producto, agregar variante), UI-05 (asignar,
 corregir o reponer stock) y UI-06 (historial de una variante).
 
 **Objetivo de la pantalla:** Mostrar un producto con todos sus datos y todas sus
@@ -624,9 +627,110 @@ chips de modo y los motivos indican la opción elegida con un símbolo o texto, 
 con color. Los controles tienen zonas táctiles cómodas y la barra fija no tapa el
 campo activo.
 
+### UI-06 — Historial de correcciones
+
+**Historias de Usuario asociadas:** HU-19
+
+**Casos de uso asociados:** CU-19 (consultar el historial)
+
+**Wireframe:** Pendiente; guardar como `diagramas/wireframes/06-historial-correcciones.png`.
+
+**Navegación:** Viene de Administración (UI-14, "Historial de correcciones"), sin
+filtros aplicados, y de UI-02 ("Ver historial" de una variante), filtrado por esa
+variante. Al tocar un registro va al detalle del producto (UI-02); al volver desde ahí
+se conservan los filtros y la posición de la lista. Al volver desde el historial
+regresa a la pantalla de origen.
+
+**Objetivo de la pantalla:** Permitir que Silvia vea qué cantidades cambió a mano,
+cuándo y por qué, para explicar las diferencias entre lo registrado y la mercadería
+del local.
+
+**Patrones de diseño propuestos:**
+
+- Lista de registros ordenada del más reciente al más antiguo, una tarjeta por
+  corrección.
+- Panel inferior de filtros, con los filtros aplicados visibles como chips, igual que
+  en UI-01.
+- Autocompletado para elegir el producto y, después, lista de sus variantes.
+- Chips para el período y para los motivos.
+- Una línea fija sobre la lista: "Incluye correcciones y reposiciones. No incluye
+  ventas, anulaciones ni la primera asignación de stock".
+- Botón "Ver más" al final de la lista.
+
+**Justificación:** El historial se consulta poco y con dos preguntas distintas: qué
+pasó con una prenda puntual y qué se cambió últimamente, por ejemplo después de un
+conteo o antes de una compra. La primera se resuelve desde la variante, sin volver a
+buscarla (RF-STK-19), y la segunda desde Administración, a la vista pero fuera de las
+tareas diarias (DEC-013). Como las reposiciones también quedan registradas (DEC-011),
+el filtro por motivo permite apartarlas y ver solo las diferencias. La pantalla aclara
+qué incluye porque las ventas y las anulaciones cambian la cantidad sin generar un
+registro, de modo que la cantidad nueva de una corrección puede no coincidir con la
+anterior de la siguiente.
+
+**Acciones principales e interacción:**
+
+- Recorrer los registros y cargar más antiguos con "Ver más".
+- Filtrar por producto o variante, por período y por motivo, combinando los criterios
+  (RF-STK-18).
+- Quitar un filtro tocando su chip, o limpiar todos. Al quitar la variante quedan las
+  correcciones de todo el producto; al quitar el producto, las de todos.
+- Tocar un registro para abrir su producto en UI-02.
+- No hay acciones para modificar ni eliminar registros (RF-STK-20).
+
+**Filtros:**
+
+| Filtro | Opciones | Criterio |
+|--------|----------|----------|
+| Producto | Autocompletado por nombre o código interno. | Incluye los productos inactivos. |
+| Variante | Variantes del producto elegido. | Solo se ofrece con un producto elegido; incluye las inactivas. |
+| Período | "Todas", "Últimos 7 días", "Últimos 30 días" y "Elegir fechas". | Por defecto, "Todas". Con "Elegir fechas" se indican desde y hasta, ambas incluidas; para un solo día se repite la fecha. |
+| Motivo | Conteo físico, Error de carga, Mercadería dañada o perdida, Reposición de mercadería y Otro. | Se puede elegir más de uno; sin ninguno elegido se muestran todos. |
+
+**Información que se muestra:** En cada registro:
+
+- Fecha y hora de la corrección.
+- Producto: nombre y código interno.
+- Variante: talle, color, género y estampado (los que apliquen).
+- Cantidad anterior, cantidad nueva y diferencia (por ejemplo, "2 → 8 (+6)").
+- Motivo.
+- La palabra "Inactivo" o "Inactiva" cuando el producto o la variante lo están.
+
+**Formulario y criterios:**
+
+- La pantalla es de solo lectura; los únicos datos que se ingresan son los filtros.
+- No exige ningún criterio: sin filtros muestra todo el historial.
+- Se muestran los 20 registros más recientes y "Ver más" agrega los 20 siguientes. Los
+  filtros se aplican sobre todo el historial, no solo sobre lo ya mostrado.
+- En "Elegir fechas", la fecha "hasta" no puede ser anterior a la fecha "desde".
+- El producto y la variante se muestran con sus datos actuales.
+- Los registros de productos o variantes inactivos se muestran igual (CU-19 E3).
+
+**Estados a representar:**
+
+- Cargando.
+- Historial completo, sin filtros.
+- Historial filtrado por una variante, al venir de UI-02.
+- Panel de filtros abierto, incluido el error de fechas.
+- Todavía no hay correcciones registradas (CU-19 E1).
+- Ninguna corrección cumple los filtros, con la opción de limpiarlos (CU-19 E2). Si se
+  vino de una variante sin correcciones, lo dice y permite quitar el filtro.
+- Cargando más registros y fin de la lista, sin "Ver más".
+- Registro de un producto o una variante inactivos.
+- Error de conexión con posibilidad de reintentar (CU-19 E4).
+
+**Prueba de recorrido para el wireframe:** Primera prueba: desde el detalle de "Body
+manga larga", averiguar por qué la variante talle 2 rosa tiene 8 unidades y contar los
+toques hasta leer el motivo. Segunda prueba: desde Administración, ver las diferencias
+de los últimos 30 días sin las reposiciones y contar los toques.
+
+**Accesibilidad:** La diferencia lleva signo y texto, sin depender del color, y el
+cambio se lee a los lectores de pantalla como "de 2 a 8". Los chips seleccionados se
+distinguen con un símbolo o texto. Los registros, los chips y "Ver más" tienen zonas
+táctiles cómodas.
+
 ### Fichas pendientes
 
-Continuar con UI-06 (Historial de correcciones) y el resto del inventario de la
+Continuar con UI-07 (Administración de catálogos) y el resto del inventario de la
 sección 4. UI-04 no lleva ficha porque la carga inicial no es una pantalla; se
 especifica en [11-carga-inicial.md](./11-carga-inicial.md). La pantalla UI-14 (menú de
-Administración) no tiene ficha propia por ahora: solo da acceso a UI-03 y UI-07.
+Administración) no tiene ficha propia por ahora: solo da acceso a UI-03, UI-06 y UI-07.
