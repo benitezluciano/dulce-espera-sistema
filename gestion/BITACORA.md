@@ -1,3 +1,25 @@
+## 2026-12-10 — Sesión 13
+**Duración aprox.:** No registrada · **Quién:** Usuario con asistencia de Claude Code
+
+- **Objetivo de la sesión:** Redactar la ficha UI-07 (Administración de catálogos).
+- **Hecho:**
+  - Se conversaron los puntos abiertos antes de redactar (DEC-008): eliminación de valores, "No aplica", orden de los talles, ubicación de los desactivados, confirmaciones y cantidad de productos en el resumen.
+  - Se redactó la ficha UI-07 y se ajustaron HU-16, HU-17, CU-16, CU-17, la sección 4.1 de requisitos, la ficha UI-03, el inventario y el README; se agregó RN49.
+- **Decidido:** (ver DECISIONES.md)
+  - DEC-014 — Sin eliminación de valores, "No aplica" reservado, orden de talles con "Ubicar después de…" y confirmación solo para renombrar y desactivar.
+- **Cerrado:**
+  - Ficha UI-07. Con ella quedan completas las fichas de la Entrega 1.
+- **Pendiente / abierto:**
+  - Asignar a Gabi el diseño de UI-07.
+  - Reflejar en el modelo de datos la posición de los talles y el estado de los valores de catálogo.
+- **Problemas o aprendizajes:**
+  - Se evaluó quitar el orden de los talles por la complejidad que agrega; el ejemplo con los talles reales mostró que el orden alfabético no sirve. Se simplificó el control en lugar de quitar el requisito.
+  - HU-17 contradecía a RN41 al dar a entender que un valor sin uso podía eliminarse.
+- **Próximo paso:** Asignar a Gabi el diseño de UI-06 y UI-07 y empezar las fichas de VTA (UI-08).
+- **Dudas para retomar:** Ninguna nueva.
+
+---
+
 ## 2026-12-08 — Sesión 12
 **Duración aprox.:** No registrada · **Quién:** Usuario con asistencia de Claude Code
 
