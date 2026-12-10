@@ -54,6 +54,7 @@
 | RN46 | Una variante no se elimina: se inactiva. Una variante inactiva conserva su cantidad, ventas e historial, no se ofrece en ventas nuevas, no se muestra en las búsquedas normales y no admite asignaciones ni correcciones de stock hasta que se reactive. | DEC-009. Extiende RN17 y RN44 a las variantes y evita que una variante cargada por error figure como agotada y sugiera una reposición inexistente. |
 | RN47 | La combinación de atributos de una variante inactiva sigue ocupada dentro de su producto: no puede registrarse otra variante igual y, en su lugar, se ofrece reactivarla. | Consecuencia de RN18 y RN46: evita variantes duplicadas que dispersen el stock. |
 | RN48 | El precio vigente de un producto debe ser un número mayor a cero. | DEC-010. Evita productos vendibles sin precio. |
+| RN49 | El nombre "No aplica" está reservado para los atributos talle, género y color: no puede usarse, sin distinguir mayúsculas de minúsculas, como nombre de un valor de catálogo. | DEC-014. "No aplica" no es un valor de catálogo (RN16); un valor con ese nombre se confundiría con la variante única. |
 
 ## Notas de aplicación
 
@@ -69,4 +70,5 @@
 - **RN28 a RN32** definen la cuenta corriente de ventas fiadas, la aplicación de pagos y la conservación del historial.
 - **RN33 a RN39** definen la anulación de ventas: no tiene plazo límite, requiere motivo, conserva el historial, restituye stock y no altera pagos ya recibidos en ventas fiadas; en su lugar, genera un ajuste separado.
 - **RN46 y RN47** definen la inactivación de variantes: se conservan, dejan de ofrecerse en búsquedas normales y ventas, y su combinación de atributos sigue ocupada. **RN48** fija que el precio vigente debe ser mayor a cero.
+- **RN41 a RN43 y RN49** definen el mantenimiento de los catálogos: ningún valor se elimina, aunque no esté en uso; los nombres no se repiten dentro de un catálogo; los talles siguen el orden de la propietaria, y "No aplica" está reservado (DEC-014).
 - **RN16** se mantiene en su lectura literal (DEC-010): basta que un producto no requiera talle, género o color para que se registre con una única variante. Si se necesita distinguir colores en ese caso, se registran productos distintos.

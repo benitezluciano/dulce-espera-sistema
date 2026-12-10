@@ -38,8 +38,8 @@ No hay actores secundarios en el MVP: WhatsApp e Instagram son canales externos 
 | CU-13 | Anular una venta | HU-13 | RF-ANU-01 a 06, 09 | RN33 a RN38 |
 | CU-14 | Anular una venta fiada con pagos registrados | HU-14 | RF-ANU-07, 08 | RN39 |
 | CU-15 | Consultar el listado y el detalle de ventas | HU-15 | RF-VTA-18 a 21, RF-VTA-15, RF-ANU-03 | RN35 |
-| CU-16 | Consultar y agregar valores de un catálogo | HU-16 | RF-CAT-13, 15, 16, 17, 18 | RN03, RN42, RN43 |
-| CU-17 | Modificar o desactivar un valor de catálogo | HU-17 | RF-CAT-18 a 22 | RN41, RN42, RN43 |
+| CU-16 | Consultar y agregar valores de un catálogo | HU-16 | RF-CAT-13, 15, 16, 17, 18 | RN03, RN42, RN43, RN49 |
+| CU-17 | Modificar o desactivar un valor de catálogo | HU-17 | RF-CAT-18 a 22 | RN41, RN42, RN43, RN49 |
 | CU-18 | Modificar un producto o inactivarlo | HU-18 | RF-CAT-11, 12, 23, 24; RF-VTA-22 | RN14, RN17, RN44, RN45 |
 | CU-19 | Consultar el historial de correcciones de stock | HU-19 | RF-STK-14, 15, 17 a 20 | RN20 |
 | CU-20 | Inactivar o reactivar una variante | HU-20 | RF-CAT-25 a 27; RF-STK-21; RF-VTA-23; RF-BUS-09, 10 | RN46, RN47 |
@@ -689,8 +689,8 @@ No hay actores secundarios en el MVP: WhatsApp e Instagram son canales externos 
 |---|----------------|--------------------|
 | 1 | Accede al apartado de catálogos. | Muestra los catálogos disponibles, separados de la operación cotidiana. |
 | 2 | Selecciona un catálogo. | Muestra sus valores, identificando los desactivados y, en el caso de los talles, respetando su orden de presentación. |
-| 3 | Elige agregar un valor e ingresa su nombre. | Valida que el nombre no esté vacío y que no exista ya en el mismo catálogo, sin distinguir mayúsculas de minúsculas. |
-| 4 | Si el catálogo es el de talles, indica la posición que ocupará en el orden de presentación. | Propone por defecto la última posición. |
+| 3 | Elige agregar un valor e ingresa su nombre. | Valida que el nombre no esté vacío, que no sea "No aplica" y que no exista ya en el mismo catálogo, sin distinguir mayúsculas de minúsculas. |
+| 4 | Si el catálogo es el de talles, indica después de qué talle se ubica, o que va al principio. | Propone por defecto la última posición. |
 | 5 | Confirma el alta. | Registra el valor y lo muestra en la lista, disponible desde ese momento para registrar productos y variantes. |
 
 ### Excepciones
@@ -703,6 +703,7 @@ No hay actores secundarios en el MVP: WhatsApp e Instagram son canales externos 
 | E4 | El catálogo todavía no tiene valores. | Muestra la lista vacía e invita a agregar el primer valor. |
 | E5 | La propietaria cancela el alta. | No modifica el catálogo. |
 | E6 | Se pierde la conexión al guardar. | Informa que no pudo guardar y no registra el valor. |
+| E7 | El nombre es "No aplica". | Informa que ese nombre está reservado para talle, género y color (RN49) y no lo registra. |
 
 | Campo | Detalle |
 |-------|---------|
@@ -730,9 +731,9 @@ No hay actores secundarios en el MVP: WhatsApp e Instagram son canales externos 
 |---|----------------|--------------------|
 | 1 | Accede al apartado de catálogos, selecciona un catálogo y elige un valor. | Muestra su nombre, su estado (activo o desactivado) y, si es un talle, su posición. |
 | 2 | Elige una acción: modificar el nombre, cambiar la posición (solo talles), desactivar o reactivar. | Presenta la edición correspondiente. |
-| 3 | Realiza el cambio. | Valida que el nuevo nombre no esté vacío y no exista en el mismo catálogo. |
-| 4 | — | Muestra un resumen del cambio e informa que los productos, variantes y ventas existentes se conservarán. Solicita confirmación. |
-| 5 | Confirma. | Aplica el cambio: actualiza el nombre en todos los registros que lo utilizan, reordena los talles, o desactiva o reactiva el valor. |
+| 3 | Realiza el cambio. Para cambiar la posición de un talle, indica después de qué talle se ubica, o que va al principio. | Valida que el nuevo nombre no esté vacío, que no sea "No aplica" y que no exista en el mismo catálogo. |
+| 4 | — | Si el cambio es de nombre o una desactivación, muestra un resumen con la cantidad de productos que usan el valor e informa que los productos, variantes y ventas existentes se conservarán. Solicita confirmación. El cambio de posición y la reactivación no piden confirmación y pasan al paso 5. |
+| 5 | Confirma, si se le solicitó. | Aplica el cambio: actualiza el nombre en todos los registros que lo utilizan, reordena los talles, o desactiva o reactiva el valor. |
 | 6 | — | Informa que el cambio fue realizado y muestra la lista actualizada. |
 
 ### Excepciones
@@ -746,6 +747,7 @@ No hay actores secundarios en el MVP: WhatsApp e Instagram son canales externos 
 | E5 | Se intenta eliminar un valor. | No ofrece la eliminación; solo permite desactivarlo. |
 | E6 | La propietaria cancela antes de confirmar. | El valor permanece sin cambios. |
 | E7 | Se pierde la conexión al confirmar. | Informa que no pudo guardar y mantiene el valor sin cambios. |
+| E8 | El nuevo nombre es "No aplica". | Informa que ese nombre está reservado para talle, género y color (RN49) y no guarda el cambio. |
 
 | Campo | Detalle |
 |-------|---------|
