@@ -107,7 +107,7 @@ estado transversal.
 | UI-04 | Carga inicial de stock (no es una pantalla) | HU-02 | CU-02 | Se hace una única vez desde la planilla, con un menú de Apps Script ([11-carga-inicial.md](./11-carga-inicial.md), DEC-012). El ID se conserva para no renumerar. |
 | UI-05 | Asignación, corrección y reposición de stock | HU-03, HU-04 | CU-03, CU-04 | Una pantalla con dos modos: asignar cantidades a varias variantes sin cantidad (sin motivo) y corregir o reponer una variante (con motivo y resumen antes/después). |
 | UI-06 | Historial de correcciones | HU-19 | CU-19 | Consulta de solo lectura, ordenada y filtrable por producto o variante, período y motivo; incluye las reposiciones. Se abre desde Administración y desde una variante en UI-02. |
-| UI-07 | Administración de catálogos | HU-16, HU-17 | CU-16, CU-17 | Selección de catálogo y mantenimiento de valores en una sección administrativa. |
+| UI-07 | Administración de catálogos | HU-16, HU-17 | CU-16, CU-17 | Lista de catálogos y de sus valores, dentro de Administración: agregar, renombrar, ubicar talles, desactivar y reactivar. Los valores no se eliminan. |
 | UI-08 | Nueva venta | HU-07, HU-09 | CU-07, CU-09 | Flujo compartido que termina en cobro o en asociación a un Cliente. |
 | UI-09 | Listado y detalle de ventas | HU-15 | CU-15 | Filtros, estado, detalle y acceso a acciones disponibles. |
 | UI-10 | Confirmar transferencia o anular venta | HU-08, HU-13, HU-14 | CU-08, CU-13, CU-14 | Acciones desde el detalle; CU-14 muestra una advertencia específica. |
@@ -414,8 +414,9 @@ cargó por error, se inactiva en UI-02 (CU-20) y se agrega la correcta.
   una resuelva una sola tarea: aquí se define qué variantes existen y allí cuántas hay.
 
 **Alta rápida de valores de catálogo:** El selector de cada catálogo termina con
-"Agregar valor", que abre un panel con el nombre (y la posición, si es un talle). Se
-aplican las validaciones de CU-16: nombre obligatorio, único en su catálogo sin
+"Agregar valor", que abre el mismo panel que UI-07: el nombre y, si es un talle,
+"Ubicar después de…", con el final propuesto por defecto. Se aplican las validaciones
+de CU-16: nombre obligatorio, distinto de "No aplica" (RN49), único en su catálogo sin
 distinguir mayúsculas y, si coincide con un valor desactivado, se ofrece reactivarlo.
 El valor queda seleccionado al volver al formulario. El mantenimiento de los
 catálogos (renombrar, ordenar, desactivar y reactivar) sigue en UI-07, según RNF-04.
@@ -728,9 +729,158 @@ cambio se lee a los lectores de pantalla como "de 2 a 8". Los chips seleccionado
 distinguen con un símbolo o texto. Los registros, los chips y "Ver más" tienen zonas
 táctiles cómodas.
 
+### UI-07 — Administración de catálogos
+
+**Historias de Usuario asociadas:** HU-16, HU-17
+
+**Casos de uso asociados:** CU-16 (consultar y agregar valores), CU-17 (renombrar,
+ubicar, desactivar o reactivar un valor)
+
+**Wireframe:** Pendiente; guardar como `diagramas/wireframes/07-catalogos.png`.
+
+**Navegación:** Viene de Administración (UI-14, "Catálogos"). Primero muestra la lista
+de catálogos; al tocar uno, sus valores. Volver desde los valores regresa a la lista de
+catálogos, y desde ahí a UI-14. Las acciones sobre un valor se resuelven en paneles
+dentro de la pantalla, sin ir a otras.
+
+**Objetivo de la pantalla:** Permitir que Silvia mantenga en orden las opciones que usa
+al cargar productos (corregir un nombre, ubicar un talle, retirar un valor que ya no
+usa) sin alterar los productos ni las ventas registrados.
+
+**Niveles de la pantalla:**
+
+| Nivel | Qué muestra | Qué se puede hacer |
+|-------|-------------|--------------------|
+| Catálogos | Los siete catálogos, cada uno con la cantidad de valores activos. | Elegir un catálogo. |
+| Valores | Los valores del catálogo elegido: primero los activos y, al final, la sección "Desactivados". | Agregar un valor y tocar uno para ver sus acciones. |
+
+**Patrones de diseño propuestos:**
+
+- Lista simple de catálogos, en el orden de RF-CAT-15.
+- Lista de valores con los activos arriba y, debajo, una sección titulada
+  "Desactivados", con la palabra "Desactivado" en cada valor.
+- Botón "Agregar valor" en una barra inferior fija, al alcance del pulgar.
+- Panel inferior de acciones al tocar un valor, igual que el menú por variante de UI-02.
+- Para los talles, el control "Ubicar después de…": un panel con los talles activos en
+  orden, más la opción "Al principio". Debajo se lee dónde quedará ("Quedará entre
+  3 años y 4").
+- Panel inferior de resumen antes de confirmar un cambio de nombre o una
+  desactivación.
+
+**Justificación:** El mantenimiento de catálogos es poco frecuente (CU-17) y el alta de
+un valor nuevo también puede hacerse sin salir de UI-03 (DEC-010), por lo que esta
+pantalla se optimiza para la claridad. Separar catálogos y valores en dos niveles evita
+mostrar siete listas a la vez en el celular. Repetir el menú de acciones de UI-02 usa un
+patrón que Silvia ya conoce. Los desactivados quedan al final para que la lista muestre
+primero las opciones vigentes, sin ocultarlos, porque desde ahí se reactivan (CU-16,
+paso 2).
+
+Los talles mezclan meses, años y números (RN03), y ni el orden alfabético ni el numérico
+los ordenan bien: el alfabético pone "10" antes que "4" y "3 meses" después de "3 años";
+el numérico pone "1 año" antes que "3 meses". Por eso conservan un orden definido por la
+propietaria (RN43). "Ubicar después de…" ubica un talle con dos toques; con flechas,
+haría falta un toque por posición, y arrastrar depende de un gesto incómodo en el
+celular. El mismo control sirve para el alta y para mover un talle mal ubicado
+(DEC-014).
+
+Solo piden confirmación los cambios que se propagan o retiran opciones: un nombre nuevo
+se ve en todos los productos y ventas que usan el valor (HU-17), y desactivar lo quita
+de UI-03. Reactivar o mover un talle se deshace con un toque, por lo que se aplica
+directo. El resumen indica cuántos productos usan el valor, para dimensionar el efecto
+antes de confirmar.
+
+**Acciones principales e interacción:**
+
+- Elegir un catálogo y recorrer sus valores.
+- "Agregar valor": abre un panel con el nombre y, en los talles, "Ubicar después de…",
+  con el final propuesto por defecto (CU-16). Es el mismo panel que se abre desde UI-03.
+- Tocar un valor activo: "Cambiar nombre", "Cambiar posición" (solo talles) y
+  "Desactivar".
+- Tocar un valor desactivado: "Cambiar nombre" y "Reactivar".
+- "Cambiar nombre": muestra el nombre actual para editarlo; "Revisar" abre el resumen
+  y se confirma.
+- "Desactivar": abre el resumen y se confirma.
+- "Cambiar posición": abre "Ubicar después de…"; al elegir, se aplica y se informa.
+- "Reactivar": se aplica al tocar y se informa.
+- Cancelar un panel lo cierra sin cambios (CU-16 E5, CU-17 E6).
+- No hay acción para eliminar un valor, esté o no en uso (RN41, CU-17 E5).
+
+**Catálogos:**
+
+| Catálogo | Qué agrupa | Orden de los valores |
+|----------|------------|----------------------|
+| Categorías | Tipo de producto: body, remera, pantalón. | Alfabético. |
+| Grupos | Clasificación comercial: bebé nena, teen. | Alfabético. |
+| Talles | Meses, años y números. | Definido por la propietaria (RN43). |
+| Géneros | Nena, varón, neutro. | Alfabético. |
+| Colores | — | Alfabético. |
+| Temporadas | Verano, invierno, todo el año. | Alfabético. |
+| Estampados | — | Alfabético. |
+
+"No aplica" no figura en ningún catálogo: talle, género y color lo admiten siempre
+(RN16, RN49).
+
+**Información que se muestra:**
+
+- Catálogos: nombre y cantidad de valores activos.
+- Valores: nombre y, en los desactivados, la palabra "Desactivado".
+- Resumen de un cambio de nombre: "Rosa → Rosa chicle. El nombre cambia en los 12
+  productos que lo usan y en sus ventas."
+- Resumen de una desactivación: "Rosa deja de ofrecerse al cargar productos. Los 12
+  productos que lo usan lo conservan y en Buscar se puede seguir filtrando por él."
+- Si ningún producto usa el valor, el resumen lo dice. La cuenta incluye los productos
+  inactivos.
+
+**Formulario y criterios:**
+
+- El nombre es obligatorio (CU-16 E1, CU-17 E1).
+- El nombre no puede ser "No aplica", sin distinguir mayúsculas (RN49).
+- El nombre es único en su catálogo sin distinguir mayúsculas, comparando con los
+  valores activos y los desactivados (RN42). Al agregar, si coincide con un valor
+  desactivado, se ofrece reactivarlo (CU-16 E3); al renombrar, se informa la
+  coincidencia y no se guarda (CU-17 E2).
+- Se puede renombrar un valor cambiando solo sus mayúsculas ("rosa" → "Rosa"): no
+  cuenta como repetido de sí mismo.
+- Si el nombre no cambió, informa que no hay cambios y no guarda.
+- Un talle nuevo va al final si no se elige otra ubicación. "Ubicar después de…" ofrece
+  los talles activos. Un talle desactivado conserva su posición y vuelve a ella al
+  reactivarlo.
+- Se puede desactivar un valor en uso: deja de ofrecerse en UI-03, los productos y
+  ventas lo conservan y el filtro de UI-01 lo sigue ofreciendo (RF-CAT-21, CU-17 E3).
+  Al reactivarlo vuelve a ofrecerse (CU-17 E4).
+- Los errores se muestran junto al campo y explican qué corregir.
+
+**Estados a representar:**
+
+- Cargando.
+- Lista de catálogos.
+- Catálogo con valores activos y desactivados.
+- Catálogo sin valores, con la invitación a agregar el primero (CU-16 E4).
+- Panel "Agregar valor", con los errores de nombre vacío, repetido y "No aplica", y la
+  coincidencia con un valor desactivado que ofrece reactivarlo.
+- Panel de acciones de un valor activo, de un talle activo y de un valor desactivado.
+- Panel "Ubicar después de…", con la posición resultante.
+- Resumen de un cambio de nombre y de una desactivación, con productos que usan el
+  valor y sin ellos.
+- Guardando, con la confirmación desactivada para evitar envíos duplicados.
+- Éxito: aviso y lista actualizada (CU-17, paso 6).
+- Error de conexión: no se guarda nada, se conserva lo ingresado y se permite
+  reintentar (CU-16 E6, CU-17 E7).
+
+**Prueba de recorrido para el wireframe:** Primera prueba: agregar el talle "Recién
+nacido", que faltaba, y ubicarlo al principio; contar los toques desde Administración.
+Segunda prueba: corregir el color "Fuxia" a "Fucsia" y contar los toques hasta ver el
+resumen. Tercera prueba: desactivar un estampado que ya no se trae y comprobar que no
+aparece en UI-03 pero sí en los filtros de UI-01.
+
+**Accesibilidad:** La palabra "Desactivado" y el título de la sección identifican los
+valores desactivados, sin depender del color. "Desactivar" se diferencia de las demás
+acciones y pide confirmación. Ninguna acción depende de arrastrar ni de mantener
+presionado. La posición resultante de un talle se muestra como texto y se anuncia a los
+lectores de pantalla. Valores, acciones y botones tienen zonas táctiles cómodas.
+
 ### Fichas pendientes
 
-Continuar con UI-07 (Administración de catálogos) y el resto del inventario de la
-sección 4. UI-04 no lleva ficha porque la carga inicial no es una pantalla; se
+Continuar con el resto del inventario de la sección 4 (UI-08 a UI-13). UI-04 no lleva ficha porque la carga inicial no es una pantalla; se
 especifica en [11-carga-inicial.md](./11-carga-inicial.md). La pantalla UI-14 (menú de
 Administración) no tiene ficha propia por ahora: solo da acceso a UI-03, UI-06 y UI-07.

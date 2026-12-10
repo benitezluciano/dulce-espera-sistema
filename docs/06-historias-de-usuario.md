@@ -444,6 +444,7 @@ _Cada historia debe incluir formato clásico, criterios de aceptación y validac
 3. Dado que intento agregar un valor sin nombre, el sistema no permite guardarlo.
 4. Dado que el nombre ya existe en el mismo catálogo, sin distinguir mayúsculas de minúsculas, el sistema no permite registrarlo.
 5. Dado que agrego un talle, puedo ubicarlo en el orden de presentación, y las listas y filtros muestran los talles en ese orden y no alfabéticamente.
+6. Dado que intento agregar un valor llamado "No aplica", el sistema no lo permite, porque ese nombre está reservado para talle, género y color (RN49).
 ### Validación INVEST
  
 | Criterio | ¿Se cumple? | Observación |
@@ -468,12 +469,12 @@ _Cada historia debe incluir formato clásico, criterios de aceptación y validac
 ### Criterios de aceptación
  
 1. Dado que modifico el nombre de un valor, el nuevo nombre se refleja en los productos, variantes y ventas que lo utilizan.
-2. Dado que el nuevo nombre ya existe en el mismo catálogo, el sistema no permite guardar el cambio.
+2. Dado que el nuevo nombre ya existe en el mismo catálogo o es "No aplica", el sistema no permite guardar el cambio.
 3. Dado que desactivo un valor, deja de ofrecerse al registrar o editar productos y variantes.
 4. Dado que un valor desactivado está asociado a productos, variantes o ventas existentes, estos lo conservan sin cambios y las búsquedas siguen permitiendo filtrar por él.
 5. Dado que reactivo un valor desactivado, vuelve a ofrecerse al registrar o editar productos y variantes.
 6. Dado que cambio la posición de un talle, las listas y filtros reflejan el nuevo orden.
-7. Dado que un valor está en uso, el sistema no ofrece eliminarlo; solo permite desactivarlo.
+7. Dado que quiero retirar un valor, esté o no en uso, el sistema no ofrece eliminarlo; solo permite desactivarlo.
 ### Validación INVEST
  
 | Criterio | ¿Se cumple? | Observación |

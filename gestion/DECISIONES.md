@@ -230,3 +230,26 @@
   - Filtros sin motivo: descartada porque obliga a leer cada registro para apartar las reposiciones.
 - **Consecuencias:** Se modifican RF-STK-18, las secciones 4 y 4.1 de requisitos (se cierra el tema pendiente 4.2), HU-19, CU-19, el inventario, el mapa de navegación y la ficha UI-02; se agrega la ficha UI-06. El modelo de datos debe guardar la fecha y la hora de cada corrección.
 - **Relacionado con:** HU-19, CU-19, RF-STK-17 a RF-STK-20, RN20, DEC-011, DEC-012, `docs/09-interfaz-usuario.md`
+
+---
+
+### DEC-014 — Mantenimiento de catálogos: sin eliminación, "No aplica" reservado y orden de talles (UI-07)
+
+- **Fecha:** 2026-12-10
+- **Estado:** Cerrada
+- **Participantes:** Usuario (responsable del análisis y coordinación del proyecto)
+- **Contexto:** Al preparar la ficha UI-07 surgieron cuatro puntos. El criterio 7 de HU-17 daba a entender que un valor sin uso podía eliminarse, en contra de RN41 y de CU-17 (E5). Ningún requisito impedía crear un valor llamado "No aplica", aunque talle, género y color lo admiten siempre sin cargarlo (`11-carga-inicial.md`). El orden de los talles (RF-CAT-18) no tenía un mecanismo cómodo en el celular, y se evaluó quitarlo por la complejidad que agrega. Por último, CU-17 pedía resumen y confirmación para cualquier cambio, incluso los que se deshacen con un toque.
+- **Decisión:**
+  - **Ningún valor de catálogo se elimina,** aunque no esté en uso. Un nombre mal escrito se corrige renombrándolo.
+  - **"No aplica" queda reservado** (RN49): no figura en los catálogos y no puede usarse como nombre al agregar ni al renombrar.
+  - **El orden de los talles se mantiene y se define con un solo control, "Ubicar después de…",** que ofrece los talles activos en orden más la opción "Al principio". Sirve para el alta, con el final propuesto por defecto, y para mover un talle existente. Un talle desactivado conserva su posición.
+  - **Solo se confirman el cambio de nombre y la desactivación,** con un resumen que indica cuántos productos usan el valor. La reactivación y el cambio de posición se aplican directo, con un aviso.
+  - Los valores desactivados se muestran al final de cada catálogo, en una sección aparte.
+- **Alternativas consideradas:**
+  - Permitir eliminar valores sin uso: descartada para mantener una sola regla (RN41); el renombre ya cubre el error de escritura.
+  - Ordenar los talles alfabéticamente y quitar RF-CAT-18 y RN43: descartada porque los talles mezclan meses, años y números. El orden alfabético da "1 año, 10, 12, 12 meses, 18 meses, 2 años…", y uno numérico tampoco sirve, porque pone "1 año" antes que "3 meses". Ese orden aparecería en el generador de variantes, en el detalle del producto y en los filtros.
+  - Definir la posición solo al crear el talle: descartada porque un talle mal ubicado no podría corregirse, y moverlo reutiliza el mismo control.
+  - Flechas para subir y bajar, o arrastrar: descartadas porque las flechas piden un toque por posición y arrastrar depende de un gesto incómodo en el celular.
+  - Confirmar todos los cambios, como decía CU-17: descartada porque reactivar y mover un talle se deshacen con un toque.
+- **Consecuencias:** Se modifican HU-16, HU-17, CU-16 (nueva excepción E7), CU-17 (pasos 3 a 5 y nueva excepción E8), la sección 4.1 de requisitos, la ficha UI-03 y el inventario; se agregan RN49 y la ficha UI-07. RF-CAT-18 y RN43 no cambian. El modelo de datos debe guardar la posición de cada talle y el estado de cada valor de catálogo. El diseño de UI-07 queda para asignar a Gabi.
+- **Relacionado con:** HU-16, HU-17, CU-16, CU-17, RF-CAT-18, RN41 a RN43, RN49, DEC-010, DEC-012, `docs/09-interfaz-usuario.md`
