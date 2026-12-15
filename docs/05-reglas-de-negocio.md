@@ -12,7 +12,7 @@
 | RN04 | Se mantiene stock de más de una temporada disponible simultáneamente, debido a la variabilidad climática de la región. | Sección 5 del relevamiento. La convivencia de temporadas es estructural al negocio, no una excepción — el modelo de stock debe contemplar el atributo temporada como parte regular de cada ítem. |
 | RN05 | No se otorga mercadería a crédito por parte de los proveedores: toda reposición se abona en el momento de la compra. | Sección 7 del relevamiento. Descarta la necesidad de un módulo de cuentas por pagar a proveedores dentro del alcance del proyecto. |
 | RN06 | Toda venta fiada debe estar asociada a una persona identificable. | Sección 8.1 del relevamiento. Es necesario identificar a la persona responsable del pago pendiente. |
-| RN07 | Para identificar a una persona asociada a una venta fiada se requiere nombre, apellido y número de teléfono. | Sección 8.1 del relevamiento. La propietaria definió estos datos como necesarios, con el teléfono de carácter obligatorio. |
+| RN07 | Para identificar a una persona asociada a una venta fiada se requieren nombre, apellido y número de teléfono, los tres obligatorios. | Sección 8.1 del relevamiento. La propietaria definió los tres datos como obligatorios; el teléfono, además, evita registrar dos veces a la misma persona (RN09). |
 | RN08 | Una persona identificada puede ser asociada a nuevas ventas fiadas sin volver a registrarse como una persona diferente. | Sección 8.1 del relevamiento. La misma persona puede realizar nuevas compras fiadas y sus datos deben reutilizarse. |
 | RN09 | El número de teléfono identifica de manera única a la persona registrada para ventas fiadas. | Sección 8.1 del relevamiento. El teléfono permite distinguir personas con nombres iguales y evitar duplicaciones. |
 | RN10 | La actualización de los datos personales de una persona no modifica las ventas fiadas ni los cobros registrados previamente. | Sección 8.1 del relevamiento. La información actual puede cambiar sin perder el historial de operaciones. |
@@ -55,6 +55,10 @@
 | RN47 | La combinación de atributos de una variante inactiva sigue ocupada dentro de su producto: no puede registrarse otra variante igual y, en su lugar, se ofrece reactivarla. | Consecuencia de RN18 y RN46: evita variantes duplicadas que dispersen el stock. |
 | RN48 | El precio vigente de un producto debe ser un número mayor a cero. | DEC-010. Evita productos vendibles sin precio. |
 | RN49 | El nombre "No aplica" está reservado para los atributos talle, género y color: no puede usarse, sin distinguir mayúsculas de minúsculas, como nombre de un valor de catálogo. | DEC-014. "No aplica" no es un valor de catálogo (RN16); un valor con ese nombre se confundiría con la variante única. |
+| RN50 | El precio aplicado a un producto en una venta debe ser un número mayor a cero. | DEC-015. Extiende RN48 al precio modificado durante la venta; una rebaja se expresa con un precio menor o con un descuento, no con un precio cero. |
+| RN51 | El descuento de una venta, si se aplica, es un porcentaje mayor a 0 y menor a 100, y su importe se redondea al peso entero. | DEC-015. Un descuento del 100 % dejaría una venta con total cero y medios de pago sin importe; el redondeo evita centavos en el total. |
+| RN52 | En una venta cobrada, la suma de los importes de sus medios de pago debe ser igual al total final. El sistema no registra vuelto. | DEC-015. Lo registrado debe coincidir con lo cobrado; el vuelto en efectivo no cambia el importe de la venta. |
+| RN53 | El teléfono de una persona asociada a ventas fiadas se registra con 10 dígitos: código de área sin 0 y número sin 15. Al compararlo se ignoran los espacios y los guiones. | DEC-015. Un formato único permite detectar a una persona ya registrada (RN09), que de otro modo podría cargarse dos veces con el mismo número escrito de distinta forma. |
 
 ## Notas de aplicación
 
@@ -65,7 +69,8 @@
 - **RN13 a RN18** definen la relación entre producto, precio, temporada, variante y conservación del historial. Estas reglas deben reflejarse en el modelo de datos y en la carga inicial del catálogo.
 - **RN19 y RN20** definen la trazabilidad mínima de las correcciones manuales de stock. El motivo debe seleccionarse antes de confirmar el cambio y el historial no debe reemplazarse por el valor actual.
 - **RN21 y RN22** protegen la integridad de la carga inicial y de las ventas: los datos importados se validan antes de incorporarse y una venta con stock insuficiente no puede confirmarse.
-- **RN23 a RN27** definen el cálculo, fecha, medios de pago y estado de cobro de las ventas normales.
+- **RN23 a RN27** definen el cálculo, fecha, medios de pago y estado de cobro de las ventas normales. **RN50 a RN52** precisan sus valores válidos: precio aplicado mayor a cero, descuento entre 0 y 100 sin incluirlos y redondeado al peso, e importes de pago que suman exactamente el total (DEC-015).
+- **RN53** fija el formato del teléfono de las personas con ventas fiadas, para que RN09 pueda aplicarse.
 - **RN40** cierra el estado de transferencia pendiente: la venta pasa a considerarse cobrada recién cuando se marca explícitamente como confirmada.
 - **RN28 a RN32** definen la cuenta corriente de ventas fiadas, la aplicación de pagos y la conservación del historial.
 - **RN33 a RN39** definen la anulación de ventas: no tiene plazo límite, requiere motivo, conserva el historial, restituye stock y no altera pagos ya recibidos en ventas fiadas; en su lugar, genera un ajuste separado.

@@ -1,3 +1,26 @@
+## 2026-12-15 — Sesión 14
+**Duración aprox.:** No registrada · **Quién:** Usuario con asistencia de Claude Code
+
+- **Objetivo de la sesión:** Redactar la ficha UI-08 (Nueva venta).
+- **Hecho:**
+  - Se conversaron los puntos abiertos antes de redactar (DEC-008): acceso a la venta, pasos, buscador de productos, prenda sin stock en el sistema, medios de pago e importes, transferencia pendiente, pago parcial en el fiado y formato del teléfono.
+  - Se revisó por qué el mapa sacaba "Nueva venta" de Buscar: la flecha se dibujó con el mapa (2026-11-02) sin un motivo registrado en la bitácora, las decisiones ni la ficha UI-01.
+  - Se redactó la ficha UI-08 y se ajustaron HU-09, RN07, CU-03, CU-04, CU-07, CU-09, CU-11, la sección 4.1 de requisitos, la ficha UI-05, el inventario, el mapa de navegación y el README; se agregaron RN50 a RN53.
+- **Decidido:** (ver DECISIONES.md)
+  - DEC-015 — Venta solo desde Ventas, dos pasos, corrección de stock sin perder la venta, importes exactos sin vuelto, transferencia propuesta como acreditada, fiado sin pago inicial y teléfono de 10 dígitos.
+- **Cerrado:**
+  - Ficha UI-08.
+- **Pendiente / abierto:**
+  - Asignar a Gabi el diseño de UI-08.
+  - Reflejar en el modelo de datos el estado de cobro de la venta, el precio aplicado por ítem y el teléfono normalizado.
+- **Problemas o aprendizajes:**
+  - Una flecha del mapa de navegación también es una decisión de diseño: dibujada sin un motivo, puede tomarse después como si lo tuviera. Conviene revisar el mapa contra cada ficha.
+  - HU-09 y RN07 contradecían al relevamiento al dar a entender que solo el teléfono era obligatorio.
+- **Próximo paso:** Asignar a Gabi el diseño de UI-08 y empezar la ficha UI-09 (listado y detalle de ventas).
+- **Dudas para retomar:** Ninguna nueva.
+
+---
+
 ## 2026-12-10 — Sesión 13
 **Duración aprox.:** No registrada · **Quién:** Usuario con asistencia de Claude Code
 

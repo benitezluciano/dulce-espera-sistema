@@ -244,7 +244,7 @@ _Cada historia debe incluir formato clásico, criterios de aceptación y validac
 
 1. Dado que registro una venta fiada, puedo buscar una persona ya registrada por nombre, apellido o teléfono.
 2. Dado que la persona ya existe, el sistema reutiliza sus datos sin que deba cargarlos de nuevo.
-3. Dado que la persona es nueva, puedo registrarla indicando nombre, apellido y teléfono (obligatorio este último).
+3. Dado que la persona es nueva, puedo registrarla indicando nombre, apellido y teléfono, los tres obligatorios.
 4. Dado que la persona ya tiene saldo pendiente, puedo igualmente asociarle una nueva venta fiada.
 
 ### Validación INVEST
