@@ -253,3 +253,31 @@
   - Confirmar todos los cambios, como decía CU-17: descartada porque reactivar y mover un talle se deshacen con un toque.
 - **Consecuencias:** Se modifican HU-16, HU-17, CU-16 (nueva excepción E7), CU-17 (pasos 3 a 5 y nueva excepción E8), la sección 4.1 de requisitos, la ficha UI-03 y el inventario; se agregan RN49 y la ficha UI-07. RF-CAT-18 y RN43 no cambian. El modelo de datos debe guardar la posición de cada talle y el estado de cada valor de catálogo. El diseño de UI-07 queda para asignar a Gabi.
 - **Relacionado con:** HU-16, HU-17, CU-16, CU-17, RF-CAT-18, RN41 a RN43, RN49, DEC-010, DEC-012, `docs/09-interfaz-usuario.md`
+
+---
+
+### DEC-015 — Registro de ventas: acceso desde Ventas, dos pasos e importes exactos (UI-08)
+
+- **Fecha:** 2026-12-15
+- **Estado:** Cerrada
+- **Participantes:** Usuario (responsable del análisis y coordinación del proyecto)
+- **Contexto:** Al preparar la ficha UI-08 surgieron varios puntos. En el mapa de navegación, "Nueva venta" salía de Buscar. Esa flecha se dibujó con el mapa (2026-11-02), sin un motivo registrado, mientras que la sección Ventas solo llevaba al listado. CU-07 pedía en el paso 7 que los importes "cubran" el total y en E5 que "coincidan". Ningún documento decía qué hacer si una prenda está en el local pero el sistema la muestra agotada, ni si una venta fiada admite un pago en el momento. HU-09 y RN07 podían leerse como si solo el teléfono fuera obligatorio, en contra del relevamiento (sección 8.1) y de CU-09. CU-07 E4 aceptaba un descuento del 100 %, que deja la venta con total cero. Por último, nada fijaba el formato del teléfono que identifica a la persona (RN09).
+- **Decisión:**
+  - **Una venta nueva se inicia solo desde Ventas,** con el botón "Nueva venta" del listado. No hay acceso desde Buscar.
+  - **La pantalla tiene dos pasos:** productos y total, y pago (cobrada o fiado). El paso 2 muestra el total, por lo que no hay un resumen aparte antes de confirmar. "Cobrada" viene marcada.
+  - **Los productos se agregan con un buscador propio de la venta,** con autocompletado por nombre o código interno. Las variantes agotadas o sin cantidad se muestran deshabilitadas.
+  - **Una prenda sin stock suficiente ofrece "Corregir stock"** (o "Asignar stock"), que abre UI-05 y vuelve a la venta sin perder lo cargado.
+  - **Los importes de los medios de pago suman exactamente el total, sin vuelto** (RN52). Con un medio, el importe se completa solo; con dos o más, el último se completa con lo que falta.
+  - **Una transferencia se propone como "Acreditada".** Si se marca "Pendiente", toda la venta queda pendiente de confirmación.
+  - **El fiado deja pendiente el total completo.** Un pago en el momento se registra después, como un pago de la deuda (CU-12).
+  - **Datos válidos:** precio aplicado mayor a cero (RN50); descuento mayor a 0 y menor a 100, redondeado al peso entero (RN51); nombre, apellido y teléfono obligatorios (RN07), y teléfono de 10 dígitos, sin 0 ni 15 (RN53).
+- **Alternativas consideradas:**
+  - Iniciar la venta también desde Buscar: descartada porque Buscar responde consultas y la venta se registra al final, con la prenda ya elegida. Un solo acceso, desde Ventas, es más fácil de recordar.
+  - Agregar productos desde Buscar con "agregar a la venta": descartada porque mezcla dos tareas en una pantalla.
+  - Un resumen final antes de confirmar: descartado porque el paso 2 ya muestra el total y los medios de pago, y sumaría un toque en cada venta.
+  - Salir de la venta para corregir el stock y empezar de nuevo: descartada porque la clienta está esperando.
+  - Registrar el importe entregado y calcular el vuelto: descartada porque el vuelto no cambia el importe de la venta y agrega un dato que no se usa.
+  - "Pendiente" sin opción marcada de entrada: descartada porque agrega un toque a la mayoría de las ventas, cobradas por transferencia ya acreditada.
+  - Permitir un pago parcial dentro de la venta fiada: descartada para no mezclar los módulos de ventas y de pagos en una misma pantalla; el pago se registra con un paso más.
+- **Consecuencias:** Se modifican HU-09, RN07, CU-03 y CU-04 (paso 1), CU-07 (pasos 5 a 7 y excepciones E1, E3, E4 y E5), CU-09 (E1, E2 y nueva excepción E9), CU-11 (nueva excepción E5), la relación entre casos de uso, la sección 4.1 de requisitos, la ficha UI-05, el inventario y el mapa de navegación; se agregan RN50 a RN53 y la ficha UI-08. El diseño de UI-08 queda para asignar a Gabi. El wireframe de UI-01 no tiene un acceso a ventas, por lo que no requiere ajustes.
+- **Relacionado con:** HU-07, HU-09, CU-07, CU-09, CU-11, RF-STK-16, RF-VTA-01 a RF-VTA-16, RF-FIA-01 a RF-FIA-03, RN07, RN09, RN50 a RN53, DEC-004, DEC-011, `docs/09-interfaz-usuario.md`

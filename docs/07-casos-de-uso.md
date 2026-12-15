@@ -29,11 +29,11 @@ No hay actores secundarios en el MVP: WhatsApp e Instagram son canales externos 
 | CU-04 | Corregir manualmente el stock | HU-04 | RF-STK-06, 07, 13, 14, 15, 21, 22 | RN19, RN20, RN46 |
 | CU-05 | Buscar productos combinando filtros | HU-05 | RF-BUS-01 a 07, 09 a 13 | RN04 |
 | CU-06 | Identificar productos con stock bajo o agotado | HU-06 | RF-BUS-08, 14 | — |
-| CU-07 | Registrar una venta cobrada | HU-07 | RF-VTA-01 a 09, 11, 12, 14 a 16; RF-VTA-23; RF-STK-16 | RN14, RN22 a RN26, RN46 |
+| CU-07 | Registrar una venta cobrada | HU-07 | RF-VTA-01 a 09, 11, 12, 14 a 16; RF-VTA-23; RF-STK-16 | RN14, RN22 a RN26, RN46, RN50 a RN52 |
 | CU-08 | Confirmar una venta con transferencia pendiente | HU-08 | RF-VTA-13, 17 | RN27, RN40 |
-| CU-09 | Registrar una venta fiada asociada a una persona | HU-09 | RF-VTA-10; RF-FIA-01 a 03, 07 | RN01, RN06 a RN09, RN12, RN29 |
+| CU-09 | Registrar una venta fiada asociada a una persona | HU-09 | RF-VTA-10; RF-FIA-01 a 03, 07 | RN01, RN06 a RN09, RN12, RN29, RN53 |
 | CU-10 | Consultar la cuenta corriente de una persona | HU-10 | RF-FIA-04, 05, 06, 08, 09 | RN11, RN28 |
-| CU-11 | Modificar los datos de una persona | HU-11 | RF-FIA-10 | RN09, RN10 |
+| CU-11 | Modificar los datos de una persona | HU-11 | RF-FIA-10 | RN09, RN10, RN53 |
 | CU-12 | Registrar un pago de la deuda de una persona | HU-12 | RF-PAG-01 a 08 | RN30, RN31, RN32 |
 | CU-13 | Anular una venta | HU-13 | RF-ANU-01 a 06, 09 | RN33 a RN38 |
 | CU-14 | Anular una venta fiada con pagos registrados | HU-14 | RF-ANU-07, 08 | RN39 |
@@ -48,6 +48,7 @@ No hay actores secundarios en el MVP: WhatsApp e Instagram son canales externos 
 
 - CU-03 se puede invocar desde CU-01 para asignar cantidades a las variantes recién creadas (extiende).
 - CU-06 reutiliza el motor de búsqueda de CU-05 con un objetivo distinto (reposición).
+- CU-07 y CU-09 pueden invocar CU-04, o CU-03 si la variante no tiene cantidad asignada, cuando una prenda que está en el local figura sin stock suficiente; al terminar, la venta continúa sin perder lo cargado (DEC-015).
 - CU-08 completa a CU-07 cuando el medio de pago es una transferencia no acreditada al momento de la entrega (extiende).
 - CU-09 es la variante de CU-07 para ventas fiadas; incluye la identificación de la persona.
 - CU-12 requiere una persona con saldo, originado en CU-09.
@@ -159,7 +160,7 @@ No hay actores secundarios en el MVP: WhatsApp e Instagram son canales externos 
 
 | # | Acción (actor) | Reacción (sistema) |
 |---|----------------|--------------------|
-| 1 | Selecciona el producto (desde el resultado de una búsqueda o al finalizar CU-01). | Muestra sus variantes con la cantidad actual, indicando las que no tienen cantidad asignada. |
+| 1 | Selecciona el producto (desde el resultado de una búsqueda, al finalizar CU-01 o desde una venta en curso, CU-07 y CU-09). | Muestra sus variantes con la cantidad actual, indicando las que no tienen cantidad asignada. |
 | 2 | Si falta una variante, elige agregar una nueva e indica sus atributos de talle, color, género y estampado. | Valida que la combinación no esté repetida y agrega la variante sin cantidad. |
 | 3 | Ingresa la cantidad disponible de cada variante sin cantidad asignada. | Valida que cada cantidad sea un número entero mayor o igual a cero. |
 | 4 | Confirma la asignación. | Registra las cantidades sin solicitar motivo, ya que no se modifica un valor anterior, y deja intactas las variantes que ya tenían stock. |
@@ -199,7 +200,7 @@ No hay actores secundarios en el MVP: WhatsApp e Instagram son canales externos 
 
 | # | Acción (actor) | Reacción (sistema) |
 |---|----------------|--------------------|
-| 1 | Selecciona la variante a corregir (desde una búsqueda). | Muestra la identificación del producto y de la variante, y su cantidad actual. |
+| 1 | Selecciona la variante a corregir (desde una búsqueda o desde una venta en curso, CU-07 y CU-09). | Muestra la identificación del producto y de la variante, y su cantidad actual. |
 | 2 | Elige la opción de corregir cantidad e ingresa la cantidad final, o las unidades a sumar o restar. | Valida que sea un número entero y que la cantidad resultante sea mayor o igual a cero. |
 | 3 | — | Solicita seleccionar un motivo de una lista de opciones simples. |
 | 4 | Selecciona el motivo. | Muestra un resumen con la cantidad anterior, la nueva y el motivo, y solicita confirmación. |
@@ -321,9 +322,9 @@ No hay actores secundarios en el MVP: WhatsApp e Instagram son canales externos 
 | 2 | Busca y selecciona un producto activo y una variante. | Muestra el precio vigente y la cantidad disponible de la variante. Los productos y las variantes inactivos no se ofrecen. |
 | 3 | Indica la cantidad vendida. | Valida que no supere la cantidad disponible, agrega el ítem y calcula el subtotal. |
 | 4 | Repite los pasos 2 y 3 para cada producto o variante adicional. | Actualiza el subtotal con cada ítem agregado. |
-| 5 | Si lo decide, modifica manualmente el precio aplicado de un ítem. | Recalcula el subtotal con el precio indicado, sin alterar el precio vigente del producto. |
-| 6 | Si lo decide, ingresa un descuento expresado como porcentaje. | Muestra el subtotal, el porcentaje de descuento y el total final. |
-| 7 | Selecciona uno o más medios de pago (efectivo, transferencia o tarjeta de débito) e indica el importe de cada uno. | Valida que los importes cubran el total final. |
+| 5 | Si lo decide, modifica manualmente el precio aplicado por unidad de un ítem. | Recalcula el subtotal con el precio indicado, sin alterar el precio vigente del producto. |
+| 6 | Si lo decide, ingresa un descuento expresado como porcentaje. | Muestra el subtotal, el porcentaje y el importe del descuento, redondeado al peso entero, y el total final. |
+| 7 | Selecciona uno o más medios de pago (efectivo, transferencia o tarjeta de débito) e indica el importe de cada uno. Con un solo medio, el importe es el total final. | Valida que los importes sumen exactamente el total final; no registra vuelto. |
 | 8 | Confirma la venta. | Registra la venta con la fecha actual, el detalle, los precios aplicados, el descuento, el total y los medios de pago. Descuenta del stock las cantidades vendidas. |
 | 9 | — | Informa que la venta fue registrada. |
 
@@ -331,11 +332,11 @@ No hay actores secundarios en el MVP: WhatsApp e Instagram son canales externos 
 
 | # | Situación | Respuesta del sistema |
 |---|-----------|-----------------------|
-| E1 | La cantidad solicitada de una variante supera su cantidad disponible. | Informa la cantidad disponible y no permite agregar ni confirmar ese ítem. |
+| E1 | La cantidad solicitada de una variante supera su cantidad disponible. | Informa la cantidad disponible y no permite agregar ni confirmar ese ítem. Si la mercadería está en el local, permite corregir el stock (CU-04), o asignarlo si la variante no tiene cantidad (CU-03), y continuar la venta sin perder lo cargado. |
 | E2 | Se intenta confirmar una venta sin ítems. | Indica que debe agregarse al menos un producto. |
-| E3 | El precio aplicado no es un valor numérico válido. | Informa el error y solicita corregirlo. |
-| E4 | El porcentaje de descuento es negativo o mayor que 100. | Informa el error y no aplica el descuento. |
-| E5 | No se selecciona ningún medio de pago, o los importes no cubren el total final. | No permite confirmar hasta que los importes coincidan con el total. |
+| E3 | El precio aplicado no es un número mayor a cero. | Informa el error y solicita corregirlo (RN50). |
+| E4 | El porcentaje de descuento no es mayor a 0 y menor a 100. | Informa el error y no aplica el descuento (RN51). |
+| E5 | No se selecciona ningún medio de pago, o los importes no suman exactamente el total final. | Indica cuánto falta o sobra y no permite confirmar hasta que los importes coincidan con el total (RN52). |
 | E6 | El pago es por transferencia y todavía no está acreditado al momento de entregar la mercadería. | Permite registrar la venta como "pendiente de confirmación": descuenta el stock y no la considera cobrada hasta su confirmación (CU-08). |
 | E7 | La propietaria cancela la venta antes de confirmar. | Descarta la venta sin modificar el stock. |
 | E8 | Se pierde la conexión al confirmar. | Informa que no pudo registrar la venta y no descuenta stock ni deja datos parciales. |
@@ -415,14 +416,15 @@ No hay actores secundarios en el MVP: WhatsApp e Instagram son canales externos 
 
 | # | Situación | Respuesta del sistema |
 |---|-----------|-----------------------|
-| E1 | La persona no existe. | Ofrece "Registrar cliente" y solicita nombre, apellido y teléfono, todos obligatorios. Si los datos son válidos, registra a la persona y continúa en el paso 5. |
-| E2 | Falta el nombre, el apellido o el teléfono de la nueva persona. | Indica los datos faltantes y no la registra. |
+| E1 | La persona no existe. | Ofrece "Registrar cliente" y solicita nombre, apellido y teléfono, todos obligatorios. Si los datos son válidos, asocia a la persona a la venta y continúa en el paso 5; la persona se registra junto con la venta. |
+| E2 | Falta el nombre, el apellido o el teléfono de la nueva persona, o el teléfono no tiene 10 dígitos. | Indica los datos que faltan o el formato esperado y no la registra (RN53). |
 | E3 | El teléfono ingresado ya pertenece a una persona registrada. | Informa la coincidencia y ofrece seleccionar a esa persona en lugar de crear un duplicado. |
 | E4 | No se selecciona ninguna persona. | No permite confirmar la venta fiada. |
 | E5 | La persona ya tiene saldo pendiente. | Permite registrar la nueva venta fiada y acumula el importe en su cuenta corriente. |
 | E6 | La cantidad solicitada supera el stock disponible, o los datos de la venta son inválidos. | Aplica las mismas validaciones que CU-07 (E1 a E4) y no permite confirmar. |
 | E7 | La propietaria cancela antes de confirmar. | Descarta la venta sin modificar stock ni cuenta corriente. |
 | E8 | Se pierde la conexión al confirmar. | Informa que no pudo registrar la venta; no descuenta stock ni deja datos parciales. |
+| E9 | La persona paga una parte en el momento de la entrega. | Registra la venta fiada por el total; el pago se registra a continuación como un pago de la deuda (CU-12). |
 
 | Campo | Detalle |
 |-------|---------|
@@ -498,6 +500,7 @@ No hay actores secundarios en el MVP: WhatsApp e Instagram son canales externos 
 | E2 | El teléfono ingresado ya pertenece a otra persona. | Informa la coincidencia y no guarda los cambios. |
 | E3 | La propietaria cancela la edición. | Mantiene los datos anteriores. |
 | E4 | Se pierde la conexión al guardar. | Informa que no pudo guardar y mantiene los datos anteriores. |
+| E5 | El teléfono no tiene 10 dígitos. | Indica el formato esperado (código de área sin 0 y número sin 15) y no guarda los cambios (RN53). |
 
 | Campo | Detalle |
 |-------|---------|

@@ -239,6 +239,11 @@ la validación del MVP.
 - Una venta podrá utilizar uno o más medios de pago.
 - Una venta entregada con transferencia pendiente podrá registrarse como pendiente de confirmación.
 - Una venta con transferencia pendiente podrá marcarse como confirmada una vez acreditado el pago, sin alterar el resto de sus datos.
+- El precio aplicado en una venta debe ser mayor a cero; el descuento, si se aplica, es un porcentaje mayor a 0 y menor a 100, redondeado al peso entero (DEC-015).
+- En una venta cobrada, los importes de los medios de pago deben sumar exactamente el total; el sistema no registra vuelto (DEC-015).
+- Una venta nueva se inicia solo desde Ventas. Si una prenda que está en el local figura sin stock suficiente, el stock se puede corregir desde la venta sin perder lo cargado (DEC-015).
+- Una venta fiada deja pendiente su total completo; si la persona paga una parte en el momento, se registra como un pago después de la venta (DEC-015).
+- El teléfono de una persona con ventas fiadas se registra con 10 dígitos, sin 0 ni 15, y los tres datos de la persona son obligatorios (DEC-015).
 - Las ventas fiadas se administrarán mediante una cuenta corriente única por persona.
 - Los pagos parciales se aplicarán a la deuda total comenzando por las ventas fiadas más antiguas.
 - Una persona podrá generar nuevas ventas fiadas aunque mantenga deuda activa.

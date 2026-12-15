@@ -50,8 +50,9 @@ precio, con pocos pasos entre iniciar la consulta y obtener la respuesta.
 
 La pantalla de búsqueda es el inicio. La navegación principal da acceso a
 Buscar, Ventas, Fiados y Administración. Desde los resultados se accede al
-detalle del producto y a las acciones de stock; desde el detalle de una venta
-se inician las acciones permitidas por su estado.
+detalle del producto y a las acciones de stock. Una venta nueva se inicia solo
+desde Ventas, y desde el detalle de una venta se inician las acciones permitidas
+por su estado.
 
 ```mermaid
 flowchart TD
@@ -63,16 +64,18 @@ flowchart TD
     D --> G[Editar o inactivar producto]
     D --> AO[Inactivar o reactivar variante]
     G --> AK[Formulario de producto: alta, edición y variantes]
-    B --> H[Nueva venta]
+    V[Ventas] --> W[Listado y filtros]
+    W --> H[Nueva venta]
     H --> I[Seleccionar productos y variantes]
+    I -->|Prenda sin stock suficiente| E
     I --> J[Revisar venta y total]
     J --> K{Tipo de venta}
     K --> L[Cobro]
     K --> M[Fiado: buscar o registrar Cliente]
     L --> N[Venta registrada]
     M --> N
-    V[Ventas] --> W[Listado y filtros]
     W --> X[Detalle de venta]
+    N -->|Ver venta| X
     X --> Y[Confirmar transferencia]
     X --> Z[Anular venta]
     Z --> AA{¿Venta fiada con pagos?}
@@ -108,8 +111,8 @@ estado transversal.
 | UI-05 | Asignación, corrección y reposición de stock | HU-03, HU-04 | CU-03, CU-04 | Una pantalla con dos modos: asignar cantidades a varias variantes sin cantidad (sin motivo) y corregir o reponer una variante (con motivo y resumen antes/después). |
 | UI-06 | Historial de correcciones | HU-19 | CU-19 | Consulta de solo lectura, ordenada y filtrable por producto o variante, período y motivo; incluye las reposiciones. Se abre desde Administración y desde una variante en UI-02. |
 | UI-07 | Administración de catálogos | HU-16, HU-17 | CU-16, CU-17 | Lista de catálogos y de sus valores, dentro de Administración: agregar, renombrar, ubicar talles, desactivar y reactivar. Los valores no se eliminan. |
-| UI-08 | Nueva venta | HU-07, HU-09 | CU-07, CU-09 | Flujo compartido que termina en cobro o en asociación a un Cliente. |
-| UI-09 | Listado y detalle de ventas | HU-15 | CU-15 | Filtros, estado, detalle y acceso a acciones disponibles. |
+| UI-08 | Nueva venta | HU-07, HU-09 | CU-07, CU-09 | Se abre solo desde Ventas. Dos pasos: productos y total, y pago, que termina en cobro o en asociación a un Cliente. |
+| UI-09 | Listado y detalle de ventas | HU-15 | CU-15 | Filtros, estado, detalle y acceso a acciones disponibles. El listado tiene el botón "Nueva venta" (UI-08). |
 | UI-10 | Confirmar transferencia o anular venta | HU-08, HU-13, HU-14 | CU-08, CU-13, CU-14 | Acciones desde el detalle; CU-14 muestra una advertencia específica. |
 | UI-11 | Cuenta corriente del Cliente | HU-10 | CU-10 | Búsqueda, saldo e historial de ventas fiadas y pagos. |
 | UI-12 | Datos del Cliente | HU-11 | CU-11 | Edición accesible desde la cuenta corriente. |
@@ -493,8 +496,9 @@ campo y la acción.
 **Wireframe:** Pendiente; guardar como `diagramas/wireframes/05-asignar-corregir-stock.png`.
 
 **Navegación:** Viene de UI-03 (opción "Asignar cantidades ahora" tras guardar variantes
-nuevas) y de UI-02 (acciones "Asignar stock" y "Corregir o reponer stock" de una
-variante). Al confirmar o cancelar vuelve a UI-02 del producto.
+nuevas), de UI-02 (acciones "Asignar stock" y "Corregir o reponer stock" de una
+variante) y de UI-08 (una prenda de la venta sin stock suficiente). Al confirmar o
+cancelar vuelve a UI-02 del producto o, si vino de UI-08, a la venta en curso.
 
 **Objetivo de la pantalla:** Permitir que Silvia registre cuántas unidades hay de cada
 variante, tanto por primera vez como cuando la cantidad cambia (llegó mercadería o
@@ -507,8 +511,8 @@ distintas.
 
 | Modo | Se abre desde | Qué se puede hacer |
 |------|---------------|--------------------|
-| Asignar | UI-03, "Asignar cantidades ahora"; UI-02, "Asignar stock" | Ingresar la cantidad de varias variantes del producto que no tienen cantidad, sin motivo y sin historial (CU-03). |
-| Corregir o reponer | UI-02, "Corregir o reponer stock" | Cambiar la cantidad de una sola variante que ya tiene cantidad, con motivo y resumen antes de confirmar (CU-04). |
+| Asignar | UI-03, "Asignar cantidades ahora"; UI-02, "Asignar stock"; UI-08, "Asignar stock" | Ingresar la cantidad de varias variantes del producto que no tienen cantidad, sin motivo y sin historial (CU-03). Desde UI-08 muestra solo la variante elegida. |
+| Corregir o reponer | UI-02, "Corregir o reponer stock"; UI-08, "Corregir stock" | Cambiar la cantidad de una sola variante que ya tiene cantidad, con motivo y resumen antes de confirmar (CU-04). |
 
 **Patrones de diseño propuestos:**
 
@@ -879,8 +883,187 @@ acciones y pide confirmación. Ninguna acción depende de arrastrar ni de manten
 presionado. La posición resultante de un talle se muestra como texto y se anuncia a los
 lectores de pantalla. Valores, acciones y botones tienen zonas táctiles cómodas.
 
+### UI-08 — Nueva venta
+
+**Historias de Usuario asociadas:** HU-07, HU-09
+
+**Casos de uso asociados:** CU-07 (venta cobrada), CU-09 (venta fiada)
+
+**Wireframe:** Pendiente; guardar como `diagramas/wireframes/08-nueva-venta.png`.
+
+**Navegación:** Se abre solo desde Ventas, con el botón "Nueva venta" del listado
+(UI-09); no hay acceso desde Buscar. Si una prenda no tiene stock suficiente, va a
+UI-05 y vuelve a la venta en curso sin perder lo cargado. Al registrar la venta
+muestra un aviso con dos opciones: "Ver venta" (detalle en UI-09) y "Nueva venta". Al
+cancelar vuelve al listado de ventas.
+
+**Objetivo de la pantalla:** Permitir que Silvia registre una venta mientras la clienta
+está presente, con el total a la vista, y que el stock se descuente sin pasos
+adicionales, tanto si cobra en el momento como si la venta queda fiada.
+
+**Pasos de la pantalla:** Una sola pantalla con dos pasos, porque la venta cobrada y la
+fiada comparten la carga de productos y solo difieren en cómo se paga.
+
+| Paso | Qué muestra | Qué se puede hacer |
+|------|-------------|--------------------|
+| 1. Productos | Los ítems de la venta, el subtotal, el descuento y el total. | Agregar y quitar ítems, cambiar cantidades y precios, y aplicar un descuento. |
+| 2. Pago | El total y la elección entre "Cobrada" y "Fiado". | En una venta cobrada, elegir los medios de pago y sus importes; en una fiada, elegir o registrar el Cliente. Registrar la venta. |
+
+**Patrones de diseño propuestos:**
+
+- Indicador de paso visible ("Paso 1 de 2: Productos").
+- Botón "Agregar producto" que abre un panel inferior con un buscador con
+  autocompletado por nombre o código interno. Al elegir un producto se ven sus
+  variantes, cada una con su cantidad disponible.
+- Control de cantidad con "+" y "−" y teclado numérico.
+- Lista de ítems en tarjetas, cada una con su subtotal.
+- Barra inferior fija con el total y la acción del paso ("Continuar" o "Registrar
+  venta"), al alcance del pulgar.
+- Chips para elegir entre "Cobrada" y "Fiado", para los medios de pago y para indicar
+  si la transferencia se acreditó.
+- Autocompletado para buscar el Cliente y panel inferior para registrar uno nuevo.
+
+**Justificación:** Según el relevamiento (sección 3), Silvia registra la venta al final,
+cuando la clienta ya eligió la prenda y se acordó el pago, y hoy calcula el monto con
+calculadora cuando hay más de un producto. Por eso la pantalla muestra el total en todo
+momento y se abre desde Ventas, donde se registran y se consultan las ventas, y no
+desde Buscar, cuyo objetivo es responder consultas. Separar productos y pago en dos
+pasos sigue el orden real de la venta: primero se arma el total y después la clienta
+elige cómo paga. El paso 2 ya muestra el total, por lo que no se agrega un resumen aparte
+antes de confirmar.
+
+El buscador propio de la venta evita salir a Buscar y volver: solo se necesita encontrar
+la prenda que la clienta tiene en la mano. Como al principio no habrá conteos periódicos
+(relevamiento, sección 5), puede pasar que una prenda esté en el local y el sistema la
+muestre agotada. RF-STK-16 impide venderla, así que la venta ofrece corregir el stock
+sin perder lo cargado mientras la clienta espera (DEC-015).
+
+En los medios de pago, el importe se completa solo cuando hay uno y, cuando hay dos o
+más, el último se completa con lo que falta, porque lo habitual es un solo medio y la
+mayoría de las ventas se cobran por transferencia (relevamiento, sección 4). La
+transferencia se propone como "Acreditada" porque Silvia normalmente espera la
+acreditación antes de entregar; la entrega sin acreditar es una excepción con clientas
+de confianza. "Cobrada" se propone por defecto porque el fiado es poco frecuente.
+
+**Acciones principales e interacción:**
+
+- Paso 1:
+  - "Agregar producto": buscar, elegir el producto y luego la variante. Un producto con
+    variante única pasa directo a la cantidad.
+  - Indicar la cantidad, que empieza en 1, y agregar el ítem.
+  - Si se agrega una variante que ya está en la venta, la cantidad se suma a ese ítem en
+    lugar de crear otro.
+  - Tocar un ítem para cambiar su cantidad, cambiar su precio o quitarlo.
+  - Cambiar el precio: se escribe el precio por unidad; "Volver al precio vigente"
+    deshace el cambio.
+  - Escribir un descuento en porcentaje, opcional.
+  - "Continuar": pasa al paso 2.
+- Paso 2:
+  - Elegir "Cobrada" o "Fiado".
+  - Cobrada: elegir uno o más medios de pago entre Efectivo, Transferencia y Débito, e
+    indicar los importes cuando hay más de uno. Con transferencia, indicar si está
+    "Acreditada" o "Pendiente".
+  - Fiado: buscar al Cliente por nombre, apellido o teléfono y elegirlo, o "Registrar
+    cliente" si no existe. "Cambiar" permite elegir a otra persona.
+  - "Volver a productos" regresa al paso 1 sin perder nada.
+  - "Registrar venta": guarda la venta y descuenta el stock.
+- Desde una variante sin stock suficiente: "Corregir stock", o "Asignar stock" si no tiene
+  cantidad asignada, abre UI-05 para esa variante. Al volver, la venta sigue como estaba
+  y la variante muestra su cantidad nueva.
+- Cancelar, o tocar otra sección de la navegación inferior: si hay ítems cargados, pide
+  confirmación antes de descartar la venta.
+
+**Información que se muestra:**
+
+- Producto en el buscador: nombre, código interno y precio vigente.
+- Variante en el buscador: talle, color, género y estampado (los que apliquen) y su
+  cantidad, con los mismos textos que UI-01 y UI-02: "Quedan N", "Agotado" y "Sin
+  cantidad asignada".
+- Ítem de la venta: nombre del producto, variante, cantidad, precio por unidad y
+  subtotal. Si el precio se cambió: "Precio modificado (vigente $X)".
+- Totales: subtotal, descuento con su porcentaje y su importe ("Descuento 10 %: −$850")
+  y total final.
+- Medios de pago: importe de cada medio y, mientras no coincidan con el total, cuánto
+  falta o sobra ("Faltan $500").
+- Transferencia pendiente: "La venta quedará Pendiente de confirmación hasta que la
+  confirmes desde Ventas."
+- Cliente elegido: nombre, apellido, teléfono, saldo pendiente actual y saldo después
+  de esta venta.
+- Fiado: "Si paga una parte ahora, registrá el pago desde Fiados después de guardar la
+  venta."
+
+**Formulario y criterios:**
+
+- Solo se ofrecen productos y variantes activos (RF-VTA-22, RF-VTA-23). Las variantes
+  agotadas o sin cantidad asignada se muestran deshabilitadas, con el texto de su estado
+  y la acción para corregir o asignar el stock.
+- Cantidad: número entero, de 1 hasta la cantidad disponible. Si se pide más, se informa
+  la cantidad disponible y se ofrece "Corregir stock" (RF-STK-16, CU-07 E1).
+- Precio aplicado: número mayor a cero (RN50, CU-07 E3). Cambiarlo no modifica el precio
+  vigente del producto (RN24).
+- Descuento: opcional; si se indica, es un porcentaje mayor a 0 y menor a 100. Su
+  importe se redondea al peso entero (RN51, CU-07 E4).
+- El paso 1 exige al menos un ítem para continuar (CU-07 E2).
+- Venta cobrada: al menos un medio de pago, y los importes, cada uno mayor a cero,
+  suman exactamente el total. No se calcula vuelto (RN52, CU-07 E5). Con un solo medio,
+  su importe es el total y no se escribe; con dos o más, se escriben todos menos el
+  último, que se completa con lo que falta.
+- Transferencia: se propone "Acreditada". Si se marca "Pendiente", toda la venta queda
+  "Pendiente de confirmación", aunque tenga otros medios (CU-07 E6, RN27).
+- Venta fiada: exige un Cliente (CU-09 E4). El total completo queda pendiente en su
+  cuenta corriente; un pago en el momento se registra después, desde Fiados (DEC-015).
+  Puede tener saldo pendiente (RN29).
+- Registrar cliente: nombre, apellido y teléfono, los tres obligatorios (RN07, CU-09 E2).
+  El teléfono lleva 10 dígitos, con el código de área sin 0 y el número sin 15 (por
+  ejemplo, "3764 123456"); al comparar se ignoran espacios y guiones (RN53). Si ya
+  pertenece a un Cliente, se informa y se ofrece elegirlo (RN09, CU-09 E3). El Cliente
+  nuevo se guarda junto con la venta: si se cancela, no queda registrado.
+- La fecha es la actual y no se puede cambiar (RN25).
+- Al registrar, el sistema vuelve a validar el stock. Si cambió, indica el ítem y la
+  cantidad disponible y no guarda la venta.
+- Los errores se muestran junto al ítem o el campo y explican qué corregir.
+
+**Estados a representar:**
+
+- Paso 1 sin ítems.
+- Buscador abierto, con variantes disponibles, agotadas y sin cantidad asignada.
+- Paso 1 con ítems, con un precio modificado y con descuento.
+- Cantidad mayor a la disponible, con la opción "Corregir stock".
+- Errores de precio y de descuento.
+- Paso 2, cobrada, con un medio de pago y con dos medios cuyos importes todavía no
+  coinciden con el total.
+- Transferencia pendiente, con el aviso de su efecto.
+- Paso 2, fiado, con la búsqueda del Cliente, sin coincidencias y con un Cliente elegido
+  y su saldo.
+- Panel "Registrar cliente", con los errores de datos faltantes, teléfono inválido y
+  teléfono ya registrado.
+- Regreso desde UI-05 con la venta en curso.
+- Confirmación al salir con ítems cargados.
+- Guardando, con la confirmación desactivada para evitar envíos duplicados.
+- Stock insuficiente detectado al registrar.
+- Éxito de una venta cobrada y de una venta fiada, esta última con el saldo actualizado
+  del Cliente.
+- Error de conexión: no se guarda nada, no se descuenta stock, se conservan los datos
+  ingresados y se permite reintentar (CU-07 E8, CU-09 E8).
+
+**Prueba de recorrido para el wireframe:** Primera prueba: una clienta lleva un body
+talle 2 rosa y paga por transferencia, ya acreditada; contar los toques desde Ventas
+hasta ver "Venta registrada". Segunda prueba: dos remeras y un pantalón con un 10 % de
+descuento, pagados una parte en efectivo y el resto por transferencia. Tercera prueba:
+una venta fiada a una clienta que todavía no está registrada. Cuarta prueba: la clienta
+elige una prenda que el sistema muestra agotada; corregir el stock y terminar la venta
+sin volver a cargarla.
+
+**Accesibilidad:** El estado de cada variante y de la transferencia se indica con texto y
+no solo con color. El total, la diferencia de los importes y el saldo del Cliente se
+muestran como texto y se anuncian a los lectores de pantalla cuando cambian. Los chips
+indican la opción elegida con un símbolo o texto. Cada campo tiene una etiqueta visible y
+un tamaño de texto de al menos 16 px. Los botones "+" y "−" y "Quitar" tienen un nombre
+accesible que incluye el producto. Los controles tienen zonas táctiles cómodas y la
+barra fija no tapa el campo activo.
+
 ### Fichas pendientes
 
-Continuar con el resto del inventario de la sección 4 (UI-08 a UI-13). UI-04 no lleva ficha porque la carga inicial no es una pantalla; se
+Continuar con el resto del inventario de la sección 4 (UI-09 a UI-13). UI-04 no lleva ficha porque la carga inicial no es una pantalla; se
 especifica en [11-carga-inicial.md](./11-carga-inicial.md). La pantalla UI-14 (menú de
 Administración) no tiene ficha propia por ahora: solo da acceso a UI-03, UI-06 y UI-07.
