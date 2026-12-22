@@ -30,7 +30,7 @@
 | RN22 | No se puede confirmar una venta si alguna cantidad solicitada supera la cantidad disponible de la variante correspondiente. | Principio de integridad del stock y prevención de ventas de mercadería no registrada como disponible. |
 | RN23 | El descuento de una venta se registra únicamente como porcentaje y no se calcula mediante reglas automáticas. | Decisión tomada durante la especificación de requisitos y RN02. |
 | RN24 | El precio aplicado durante una venta puede modificarse manualmente si la propietaria lo decide, y el valor aplicado debe conservarse en el historial de la venta. | Decisión tomada durante la especificación de requisitos para contemplar acuerdos puntuales sin alterar el precio vigente del catálogo. |
-| RN25 | La fecha de una venta o pago corresponde a la fecha actual del sistema y no puede modificarse manualmente. | Decisión tomada durante la especificación de requisitos. |
+| RN25 | La fecha de una venta o pago corresponde a la fecha actual del sistema y no puede modificarse manualmente. En las ventas se registra además la hora. | Decisión tomada durante la especificación de requisitos. La hora se agregó en DEC-016 para ordenar las ventas de un mismo día. |
 | RN26 | Una venta puede registrar uno o más medios de pago entre efectivo, transferencia y tarjeta de débito. | Decisión tomada durante la especificación de requisitos a partir de los medios relevados. |
 | RN27 | Una transferencia pendiente de confirmación no se considera cobrada, aunque la venta pueda registrarse y la mercadería entregada descuente stock. | Sección 4 del relevamiento y decisión sobre entregas a clientes de confianza. |
 | RN28 | Las ventas fiadas de una persona se administran en una única cuenta corriente con historial permanente; no se crean nuevos historiales cuando el saldo llega a cero. | Decisión tomada durante la especificación de requisitos para conservar trazabilidad y evitar fragmentar la deuda. |
@@ -59,6 +59,7 @@
 | RN51 | El descuento de una venta, si se aplica, es un porcentaje mayor a 0 y menor a 100, y su importe se redondea al peso entero. | DEC-015. Un descuento del 100 % dejaría una venta con total cero y medios de pago sin importe; el redondeo evita centavos en el total. |
 | RN52 | En una venta cobrada, la suma de los importes de sus medios de pago debe ser igual al total final. El sistema no registra vuelto. | DEC-015. Lo registrado debe coincidir con lo cobrado; el vuelto en efectivo no cambia el importe de la venta. |
 | RN53 | El teléfono de una persona asociada a ventas fiadas se registra con 10 dígitos: código de área sin 0 y número sin 15. Al compararlo se ignoran los espacios y los guiones. | DEC-015. Un formato único permite detectar a una persona ya registrada (RN09), que de otro modo podría cargarse dos veces con el mismo número escrito de distinta forma. |
+| RN54 | El estado de una venta es uno solo y se determina en este orden: "Anulada" si fue anulada; "Pendiente de confirmación" si tiene una transferencia pendiente (RN27); "Fiada" si es fiada y todavía tiene importe pendiente; "Fiada pagada" si es fiada y sus pagos aplicados alcanzan su importe (RN32); "Cobrada" en los demás casos. | DEC-016. Da un único texto a cada venta para el listado, los filtros y las acciones disponibles. "Fiada pagada" nombra lo que RN32 llama venta cancelada, para no confundirla con una venta anulada. |
 
 ## Notas de aplicación
 
@@ -71,6 +72,7 @@
 - **RN21 y RN22** protegen la integridad de la carga inicial y de las ventas: los datos importados se validan antes de incorporarse y una venta con stock insuficiente no puede confirmarse.
 - **RN23 a RN27** definen el cálculo, fecha, medios de pago y estado de cobro de las ventas normales. **RN50 a RN52** precisan sus valores válidos: precio aplicado mayor a cero, descuento entre 0 y 100 sin incluirlos y redondeado al peso, e importes de pago que suman exactamente el total (DEC-015).
 - **RN53** fija el formato del teléfono de las personas con ventas fiadas, para que RN09 pueda aplicarse.
+- **RN54** define los cinco estados visibles de una venta y su precedencia; el listado, los filtros y las acciones del detalle se apoyan en ella (DEC-016).
 - **RN40** cierra el estado de transferencia pendiente: la venta pasa a considerarse cobrada recién cuando se marca explícitamente como confirmada.
 - **RN28 a RN32** definen la cuenta corriente de ventas fiadas, la aplicación de pagos y la conservación del historial.
 - **RN33 a RN39** definen la anulación de ventas: no tiene plazo límite, requiere motivo, conserva el historial, restituye stock y no altera pagos ya recibidos en ventas fiadas; en su lugar, genera un ajuste separado.

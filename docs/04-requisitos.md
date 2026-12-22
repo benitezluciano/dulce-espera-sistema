@@ -247,7 +247,9 @@ la validación del MVP.
 - Las ventas fiadas se administrarán mediante una cuenta corriente única por persona.
 - Los pagos parciales se aplicarán a la deuda total comenzando por las ventas fiadas más antiguas.
 - Una persona podrá generar nuevas ventas fiadas aunque mantenga deuda activa.
-- La fecha de ventas y pagos será la fecha actual del sistema.
+- La fecha de ventas y pagos será la fecha actual del sistema; las ventas registran además la hora (DEC-016).
+- El listado de ventas muestra un resumen de los productos de cada una y su estado con uno de estos textos: Cobrada, Pendiente de confirmación, Fiada, Fiada pagada o Anulada. Se puede filtrar por período, por estado (incluida Cobrada) y por medio de pago. No incluye totales de ventas (DEC-016).
+- El detalle de una venta fiada indica cuánto se pagó y cuánto falta de esa venta, y da acceso a la cuenta corriente de la persona (DEC-016).
 - El motivo obligatorio de stock aplica únicamente a la corrección de una cantidad ya existente; la asignación de cantidad a un producto o variante nueva no requiere motivo.
 - La llegada de mercadería de una variante que ya tiene cantidad se registra como una corrección: se indican las unidades a sumar, el resultado nunca puede ser inferior a cero (RF-STK-07) y el motivo propuesto es "Reposición de mercadería" (DEC-011). Así queda en el historial y no hay un segundo mecanismo para modificar cantidades.
 - Las variantes no se eliminan: una variante cargada por error o que se deja de vender se inactiva, conserva su cantidad e historial y puede reactivarse (DEC-009).

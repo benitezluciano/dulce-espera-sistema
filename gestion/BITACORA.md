@@ -1,3 +1,26 @@
+## 2026-12-22 — Sesión 15
+**Duración aprox.:** No registrada · **Quién:** Usuario con asistencia de Claude Code
+
+- **Objetivo de la sesión:** Redactar la ficha UI-09 (Listado y detalle de ventas).
+- **Hecho:**
+  - Se conversaron los puntos abiertos antes de redactar (DEC-008): estados visibles de una venta, hora de registro, forma de encontrar una venta para anularla, período y totales, contenido del detalle de una fiada y acciones según el estado.
+  - Se redactó la ficha UI-09 y se ajustaron RN25, HU-07, HU-15, CU-07, CU-09, CU-15, la sección 4.1 de requisitos, el inventario, el mapa de navegación y el README; se agregó RN54.
+- **Decidido:** (ver DECISIONES.md)
+  - DEC-016 — Cinco estados visibles de una venta, fecha y hora de registro, resumen de productos en el listado, sin totales de ventas y detalle de la fiada con lo pagado y lo pendiente.
+- **Cerrado:**
+  - Ficha UI-09.
+- **Pendiente / abierto:**
+  - Asignar a Gabi el diseño de UI-08 y de UI-09.
+  - Reflejar en el modelo de datos la fecha y hora de cada venta y la derivación del estado (RN54).
+  - Revisar en UI-11 si la cuenta corriente necesita la hora de cada pago.
+- **Problemas o aprendizajes:**
+  - CU-15 no preveía un estado para las ventas cobradas ni distinguía una fiada pagada; sin RN54 los filtros y las acciones del detalle quedaban ambiguos.
+  - RN32 llama "cancelada" a la fiada pagada, un término que se confunde con "anulada" al convivir en la misma pantalla.
+- **Próximo paso:** Mergear el PR de `docs/UI-09`, crear los sub-issues de #29 para el diseño de UI-08 y UI-09 y empezar la ficha UI-10 (confirmar transferencia o anular venta).
+- **Dudas para retomar:** Ninguna nueva.
+
+---
+
 ## 2026-12-15 — Sesión 14
 **Duración aprox.:** No registrada · **Quién:** Usuario con asistencia de Claude Code
 

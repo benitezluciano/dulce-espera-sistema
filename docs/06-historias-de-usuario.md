@@ -188,7 +188,7 @@ _Cada historia debe incluir formato clásico, criterios de aceptación y validac
 1. Dado que selecciono uno o más productos y variantes, indico la cantidad vendida de cada uno.
 2. Dado que preparo la venta, el sistema me muestra el precio vigente, permitiéndome modificarlo manualmente si lo decido.
 3. Dado que aplico un descuento, lo expreso como porcentaje y veo el subtotal, el descuento y el total final.
-4. Dado que confirmo la venta, el sistema registra la fecha actual automáticamente y descuenta del stock las cantidades vendidas.
+4. Dado que confirmo la venta, el sistema registra la fecha y la hora actuales automáticamente y descuenta del stock las cantidades vendidas.
 5. Dado que la venta tiene uno o más medios de pago (efectivo, transferencia, débito), el sistema los registra todos.
 6. Dado que confirmo la venta, el sistema conserva el detalle completo (productos, variantes, cantidades, precios, descuento, total) sin asociarla a un nombre de cliente.
 
@@ -409,12 +409,12 @@ _Cada historia debe incluir formato clásico, criterios de aceptación y validac
  
 ### Criterios de aceptación
  
-1. Dado que ingreso al listado de ventas, veo las ventas ordenadas de la más reciente a la más antigua, con fecha, importe total, medios de pago y estado.
+1. Dado que ingreso al listado de ventas, veo las ventas ordenadas de la más reciente a la más antigua, con fecha y hora, un resumen de sus productos, importe total, medios de pago y estado.
 2. Dado que existen ventas anuladas, las veo en el listado identificadas como anuladas.
-3. Dado que filtro por fecha o período, por estado (pendiente de confirmación, fiada o anulada) o por medio de pago, veo únicamente las ventas que cumplen todos los criterios seleccionados.
+3. Dado que filtro por fecha o período, por estado (cobrada, pendiente de confirmación, fiada o anulada) o por medio de pago, veo únicamente las ventas que cumplen todos los criterios seleccionados.
 4. Dado que ninguna venta cumple los criterios, el sistema me informa que no se encontraron coincidencias.
-5. Dado que selecciono una venta, veo su detalle: productos, variantes, cantidades, precios aplicados, descuento, total, medios de pago, fecha y estado.
-6. Dado que la venta es fiada, el detalle muestra la persona asociada; dado que está anulada, muestra el motivo y la fecha de anulación.
+5. Dado que selecciono una venta, veo su detalle: productos, variantes, cantidades, precios aplicados, descuento, total, medios de pago, fecha y hora, y estado.
+6. Dado que la venta es fiada, el detalle muestra la persona asociada, cuánto se pagó y cuánto falta, y me permite ir a su cuenta corriente; dado que está anulada, muestra el motivo y la fecha de anulación.
 7. Dado que veo el detalle de una venta, puedo iniciar desde allí las acciones que correspondan a su estado (confirmar una transferencia pendiente o anularla).
 ### Validación INVEST
  

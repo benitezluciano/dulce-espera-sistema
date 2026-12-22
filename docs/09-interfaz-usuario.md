@@ -78,6 +78,7 @@ flowchart TD
     N -->|Ver venta| X
     X --> Y[Confirmar transferencia]
     X --> Z[Anular venta]
+    X -->|Venta fiada| AF
     Z --> AA{¿Venta fiada con pagos?}
     AA -->|No| AB[Motivo y resumen de anulación]
     AA -->|Sí| AC[Advertencia y ajuste separado]
@@ -112,7 +113,7 @@ estado transversal.
 | UI-06 | Historial de correcciones | HU-19 | CU-19 | Consulta de solo lectura, ordenada y filtrable por producto o variante, período y motivo; incluye las reposiciones. Se abre desde Administración y desde una variante en UI-02. |
 | UI-07 | Administración de catálogos | HU-16, HU-17 | CU-16, CU-17 | Lista de catálogos y de sus valores, dentro de Administración: agregar, renombrar, ubicar talles, desactivar y reactivar. Los valores no se eliminan. |
 | UI-08 | Nueva venta | HU-07, HU-09 | CU-07, CU-09 | Se abre solo desde Ventas. Dos pasos: productos y total, y pago, que termina en cobro o en asociación a un Cliente. |
-| UI-09 | Listado y detalle de ventas | HU-15 | CU-15 | Filtros, estado, detalle y acceso a acciones disponibles. El listado tiene el botón "Nueva venta" (UI-08). |
+| UI-09 | Listado y detalle de ventas | HU-15 | CU-15 | Listado con filtros por período, estado y medio de pago, y detalle con las acciones disponibles según el estado y el acceso a la cuenta corriente de una venta fiada. El listado tiene el botón "Nueva venta" (UI-08). |
 | UI-10 | Confirmar transferencia o anular venta | HU-08, HU-13, HU-14 | CU-08, CU-13, CU-14 | Acciones desde el detalle; CU-14 muestra una advertencia específica. |
 | UI-11 | Cuenta corriente del Cliente | HU-10 | CU-10 | Búsqueda, saldo e historial de ventas fiadas y pagos. |
 | UI-12 | Datos del Cliente | HU-11 | CU-11 | Edición accesible desde la cuenta corriente. |
@@ -1062,8 +1063,171 @@ un tamaño de texto de al menos 16 px. Los botones "+" y "−" y "Quitar" tienen
 accesible que incluye el producto. Los controles tienen zonas táctiles cómodas y la
 barra fija no tapa el campo activo.
 
+### UI-09 — Listado y detalle de ventas
+
+**Historias de Usuario asociadas:** HU-15
+
+**Casos de uso asociados:** CU-15 (consultar el listado y el detalle de ventas)
+
+**Wireframes:** Pendientes; guardar como `diagramas/wireframes/09-listado-ventas.png` y
+`diagramas/wireframes/09-detalle-venta.png`.
+
+**Navegación:** El listado es el destino "Ventas" de la navegación inferior. Desde él, el
+botón "Nueva venta" abre UI-08 y tocar una venta abre su detalle. El detalle también se
+abre desde UI-08 con "Ver venta". Desde el detalle, "Confirmar transferencia" y "Anular
+venta" abren UI-10, y "Ver cuenta corriente" abre UI-11. Al volver del detalle al listado
+se conservan los filtros y la posición; al volver de UI-10 después de confirmar o anular,
+el detalle aparece actualizado y con un aviso. Si se llegó desde UI-08, volver lleva al
+listado, que muestra la venta nueva arriba.
+
+**Objetivo de la pantalla:** Permitir que Silvia revise lo que vendió, encuentre la venta
+sobre la que necesita actuar y vea cómo está: si falta confirmar una transferencia, si
+quedó fiada o si fue anulada.
+
+**Patrones de diseño propuestos:**
+
+- Listado: una tarjeta por venta, de la más reciente a la más antigua.
+- Botón "Nueva venta" visible al abrir la pantalla y al alcance del pulgar.
+- Panel inferior de filtros, con los filtros aplicados visibles como chips, igual que en
+  UI-01 y UI-06.
+- Chips para el período, el estado y el medio de pago.
+- Etiqueta de estado con texto en cada tarjeta.
+- Botón "Ver más" al final de la lista.
+- Detalle: pantalla completa, con secciones (estado y fecha, productos, totales, pago o
+  Cliente) y una zona de acciones fija en la parte inferior.
+
+**Justificación:** Hoy las ventas se anotan en un cuaderno (relevamiento, sección 3). El
+listado lo reemplaza para la revisión, y por eso la pantalla se resuelve para dos
+momentos: revisar lo vendido, y localizar una venta para confirmarla o anularla. Para el
+segundo no hay filtros por producto ni por Cliente, porque RF-VTA-20 no los pide y las
+ventas de un Cliente ya están en su cuenta corriente (UI-11). En su lugar, cada tarjeta
+resume los productos, y en las fiadas muestra el nombre del Cliente. Silvia reconoce la
+venta ("el body rosa") sin abrirla. El filtro "Hoy" responde a la revisión del día, la más
+habitual. Para ordenar las ventas de un mismo día y mostrar "Hoy 18:42", la venta registra
+también la hora (DEC-016).
+
+El cuaderno anota las ventas fiadas aparte y solo las suma cuando se cobran. Por eso el
+estado de una venta es siempre un solo texto (RN54) y "Fiada pagada" nombra lo que RN32 llama
+venta cancelada, para no confundirla con una venta anulada. El listado no muestra totales
+de ventas: ningún requisito los pide y no hay una definición de qué período suman
+(DEC-016).
+
+**Estados de una venta (RN54):**
+
+| Estado | Cuándo | Acciones en el detalle |
+|--------|--------|------------------------|
+| Cobrada | Venta cobrada por completo, o con la transferencia ya confirmada. | "Anular venta" (CU-13). |
+| Pendiente de confirmación | Tiene una transferencia sin acreditar (RN27, RN40). | "Confirmar transferencia" (CU-08) y "Anular venta" (CU-13). |
+| Fiada | Venta fiada con importe pendiente. | "Anular venta": CU-13 si no tiene pagos aplicados, CU-14 si los tiene. |
+| Fiada pagada | Venta fiada cuyos pagos aplicados alcanzan su importe (RN32). | "Anular venta" (CU-14, porque tiene pagos). |
+| Anulada | Fue anulada (RN35). | Ninguna (CU-15 E3). |
+
+**Acciones principales e interacción:**
+
+- Listado:
+  - Recorrer las ventas y cargar más antiguas con "Ver más".
+  - Filtrar por período, estado y medio de pago, combinando los criterios (RF-VTA-20).
+  - Quitar un filtro tocando su chip, o limpiar todos.
+  - Tocar una venta para abrir su detalle.
+  - "Nueva venta": abre UI-08.
+- Detalle:
+  - Revisar la venta; la pantalla no modifica datos.
+  - "Confirmar transferencia": solo en una venta pendiente de confirmación.
+  - "Anular venta": en toda venta no anulada. Está separada de "Confirmar transferencia" y
+    tiene un estilo menos destacado, porque cambia el stock y la cuenta corriente; la
+    confirmación se pide en UI-10.
+  - "Ver cuenta corriente": solo en una venta fiada, abre UI-11 para ese Cliente.
+  - Volver al listado.
+
+**Filtros:**
+
+| Filtro | Opciones | Criterio |
+|--------|----------|----------|
+| Período | "Todas", "Hoy", "Últimos 7 días", "Últimos 30 días" y "Elegir fechas". | Por defecto, "Todas". Con "Elegir fechas" se indican desde y hasta, ambas incluidas; para un solo día se repite la fecha. |
+| Estado | Cobrada, Pendiente de confirmación, Fiada y Anulada. | Se puede elegir más de uno; sin ninguno elegido se muestran todos. "Fiada" incluye las ventas "Fiada pagada". |
+| Medio de pago | Efectivo, Transferencia y Débito. | Se puede elegir más de uno; muestra las ventas que usan al menos uno de los elegidos. Una venta fiada no tiene medios de pago, así que no aparece. |
+
+Las opciones de un mismo filtro se suman y los filtros entre sí se combinan: una venta debe
+cumplir todos. No se deshabilitan combinaciones; las que no dan resultados llevan al
+estado "sin coincidencias".
+
+**Información que se muestra:**
+
+- En cada tarjeta del listado:
+  - Fecha y hora de registro: "Hoy 18:42", "Ayer 11:05" o la fecha completa y la hora.
+  - Resumen de los productos: el primero con su variante y, si hay más, "y N más".
+  - Total.
+  - Medios de pago ("Transferencia", "Efectivo y Débito") o "Fiado" si es una venta
+    fiada.
+  - Estado, con el texto de RN54. En una "Fiada" se agrega lo que falta: "Fiada · Falta
+    $X".
+  - En una venta fiada, nombre y apellido del Cliente.
+  - En una venta anulada, la tarjeta se atenúa y lleva el texto "Anulada".
+- En el detalle:
+  - Estado, y fecha y hora de registro.
+  - Venta anulada: motivo y fecha de anulación.
+  - Productos: nombre, variante, cantidad, precio aplicado por unidad y subtotal de cada
+    ítem. Un producto o una variante inactivos llevan la palabra "Inactivo" o "Inactiva".
+  - Totales: subtotal, descuento con su porcentaje y su importe ("Descuento 10 %: −$850")
+    y total.
+  - Venta cobrada o pendiente: el importe de cada medio de pago y, en las transferencias,
+    si están "Acreditada" o "Pendiente".
+  - Venta fiada: nombre, apellido y teléfono del Cliente; "Pagado $X de $Y" y "Falta $Z",
+    según los pagos aplicados (RN30).
+  - Venta fiada anulada con pagos: un aviso de que se registró un ajuste en la cuenta
+    corriente (RN39).
+
+**Formulario y criterios:**
+
+- La pantalla es de solo lectura; los únicos datos que se ingresan son los filtros.
+- No exige ningún criterio: sin filtros muestra todas las ventas, incluidas las anuladas.
+- Se muestran las 20 ventas más recientes y "Ver más" agrega las 20 siguientes. Los
+  filtros se aplican sobre todas las ventas, no solo sobre lo ya mostrado.
+- El orden es por fecha y hora de registro, de la más reciente a la más antigua (RF-VTA-18).
+- En "Elegir fechas", la fecha "hasta" no puede ser anterior a la fecha "desde".
+- Los precios, el descuento y el total son los de la venta (RF-VTA-05, RN24); no cambian
+  si luego se modifica el precio vigente del producto.
+- Los datos del producto, de la variante y del Cliente son los actuales (RN10).
+- Las acciones se ofrecen según el estado de la tabla anterior; en una venta anulada no
+  se ofrece ninguna (CU-15 E3) y en una cobrada no se ofrece confirmar (CU-15 E4).
+
+**Estados a representar:**
+
+- Cargando.
+- Listado sin filtros, con una tarjeta de cada estado: cobrada, pendiente de confirmación,
+  fiada con saldo, fiada pagada y anulada.
+- Listado con filtros aplicados, con sus chips.
+- Panel de filtros abierto, incluido el error de fechas.
+- Todavía no hay ventas registradas, con la invitación a "Nueva venta" (CU-15 E1).
+- Ninguna venta cumple los filtros, con la opción de limpiarlos (CU-15 E2).
+- Cargando más ventas y fin de la lista, sin "Ver más".
+- Detalle de una venta cobrada, con un medio de pago y con dos medios.
+- Detalle de una venta pendiente de confirmación, con "Confirmar transferencia".
+- Detalle de una venta con descuento y con un producto inactivo.
+- Detalle de una venta fiada con pagos parciales, con "Ver cuenta corriente", y de una
+  fiada pagada.
+- Detalle de una venta anulada, sin acciones, y de una fiada anulada con ajuste.
+- Detalle al volver de UI-10, con el aviso de éxito, y al llegar desde UI-08.
+- Error de conexión con posibilidad de reintentar, en el listado y en el detalle (CU-15 E5).
+
+**Prueba de recorrido para el wireframe:** Primera prueba: confirmar la transferencia que
+quedó pendiente ayer; contar los toques desde Ventas hasta ver "Confirmar transferencia".
+Segunda prueba: anular una venta de la semana pasada, de la que solo se recuerda "un body
+rosa"; contar los toques hasta "Anular venta". Tercera prueba: ver cuánto falta pagar de
+una venta fiada y llegar a la cuenta corriente de ese Cliente. Cuarta prueba: después de
+registrar una venta en UI-08, tocar "Ver venta" y volver al listado, que muestra esa
+venta arriba.
+
+**Accesibilidad:** Los cinco estados se indican con texto en la tarjeta y en el detalle, y
+las ventas anuladas no dependen de verse atenuadas. Los importes que faltan, el total y el
+resultado de los filtros se muestran como texto y se anuncian a los lectores de pantalla
+cuando cambian. Los chips seleccionados se distinguen con un símbolo o texto. Cada
+tarjeta tiene un nombre accesible que resume fecha, total y estado. Las tarjetas, los
+chips, "Ver más" y los botones de acción tienen zonas táctiles cómodas, y la zona de
+acciones fija no tapa el contenido del detalle.
+
 ### Fichas pendientes
 
-Continuar con el resto del inventario de la sección 4 (UI-09 a UI-13). UI-04 no lleva ficha porque la carga inicial no es una pantalla; se
+Continuar con el resto del inventario de la sección 4 (UI-10 a UI-13). UI-04 no lleva ficha porque la carga inicial no es una pantalla; se
 especifica en [11-carga-inicial.md](./11-carga-inicial.md). La pantalla UI-14 (menú de
 Administración) no tiene ficha propia por ahora: solo da acceso a UI-03, UI-06 y UI-07.
