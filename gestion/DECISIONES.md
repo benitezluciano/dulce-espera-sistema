@@ -281,3 +281,29 @@
   - Permitir un pago parcial dentro de la venta fiada: descartada para no mezclar los módulos de ventas y de pagos en una misma pantalla; el pago se registra con un paso más.
 - **Consecuencias:** Se modifican HU-09, RN07, CU-03 y CU-04 (paso 1), CU-07 (pasos 5 a 7 y excepciones E1, E3, E4 y E5), CU-09 (E1, E2 y nueva excepción E9), CU-11 (nueva excepción E5), la relación entre casos de uso, la sección 4.1 de requisitos, la ficha UI-05, el inventario y el mapa de navegación; se agregan RN50 a RN53 y la ficha UI-08. El diseño de UI-08 queda para asignar a Gabi. El wireframe de UI-01 no tiene un acceso a ventas, por lo que no requiere ajustes.
 - **Relacionado con:** HU-07, HU-09, CU-07, CU-09, CU-11, RF-STK-16, RF-VTA-01 a RF-VTA-16, RF-FIA-01 a RF-FIA-03, RN07, RN09, RN50 a RN53, DEC-004, DEC-011, `docs/09-interfaz-usuario.md`
+
+---
+
+### DEC-016 — Listado y detalle de ventas: estados, hora de registro y resumen de productos (UI-09)
+
+- **Fecha:** 2026-12-22
+- **Estado:** Cerrada
+- **Participantes:** Usuario (responsable del análisis y coordinación del proyecto)
+- **Contexto:** Al preparar la ficha UI-09 surgieron varios puntos. CU-15 filtraba por tres estados (pendiente de confirmación, fiada y anulada), pero las ventas cobradas no tenían estado ni filtro, y una fiada puede tener saldo, pagos parciales o estar totalmente pagada. RN32 llama "cancelada" a esa última, y la palabra se confunde con "anulada". RF-VTA-09 y RN25 registran solo la fecha de la venta, por lo que no hay un orden entre las ventas de un mismo día, que el listado necesita. Los filtros de RF-VTA-20 (período, estado y medio de pago) no permiten buscar por producto ni por Cliente, y Silvia necesita reconocer una venta para confirmarla o anularla. Por último, RF-VTA-21 pedía solo la persona asociada en una venta fiada, pero CU-14 necesita saber qué pagos recibió, y RF-ANU-05 habla de un "total de ventas válidas" sin pedir que el listado lo muestre.
+- **Decisión:**
+  - **Cinco estados visibles, con un único texto por venta (RN54):** Cobrada, Pendiente de confirmación, Fiada, Fiada pagada y Anulada. "Fiada pagada" es el nombre visible de lo que RN32 llama venta cancelada.
+  - **El filtro de estado ofrece Cobrada, Pendiente de confirmación, Fiada y Anulada.** "Fiada" incluye las "Fiada pagada". Los filtros de período ("Todas", "Hoy", "Últimos 7 días", "Últimos 30 días" y "Elegir fechas") y de medio de pago se combinan con él. Una venta fiada no tiene medios de pago y no aparece al filtrar por medio.
+  - **Las ventas registran fecha y hora** (RN25, RF-VTA-09); el listado se ordena por ambas y muestra "Hoy 18:42".
+  - **Cada tarjeta del listado resume los productos** (el primero y "y N más") y, en las fiadas, el nombre del Cliente. No se agregan filtros por producto ni por Cliente.
+  - **El listado no muestra totales de ventas.**
+  - **El detalle de una venta fiada muestra cuánto se pagó y cuánto falta,** según los pagos aplicados (RN30), y da acceso a la cuenta corriente del Cliente (UI-11).
+  - **Acciones del detalle según el estado:** "Confirmar transferencia" solo en una venta pendiente de confirmación; "Anular venta" en toda venta no anulada, con CU-14 si es fiada con pagos; ninguna en una anulada.
+- **Alternativas consideradas:**
+  - Dejar las cobradas sin estado ni filtro, como en CU-15: descartada porque con ninguna opción elegida se ven todas, pero no se pueden ver solo las cobradas, que son la mayoría.
+  - Llamar "Cancelada" a la fiada pagada, como RN32: descartada porque se confunde con "Anulada" en una pantalla donde las dos conviven.
+  - Ordenar solo por fecha: descartada porque las ventas de un día quedan sin un orden estable, justo en la franja de más movimiento.
+  - Agregar filtros por producto y por Cliente: descartada para no ampliar RF-VTA-20; el resumen en la tarjeta resuelve el reconocimiento y las ventas de un Cliente están en su cuenta corriente.
+  - Mostrar una línea con el total de las ventas del período: descartada porque ningún requisito la pide y habría que definir cómo se tratan las fiadas, las pendientes y las anuladas.
+  - Mostrar solo la persona en las fiadas, sin pagos: descartada porque CU-14 y la decisión de anular necesitan ver qué se pagó.
+- **Consecuencias:** Se modifican RN25, HU-07 (criterio 4), HU-15, CU-07, CU-09, CU-15 (pasos 1 a 3 y excepción E2), la relación entre casos de uso, la sección 4.1 de requisitos, el inventario y el mapa de navegación; se agrega RN54 y la ficha UI-09. RF-VTA-09, RF-VTA-19 y RF-VTA-21 no cambian de texto: la hora, el resumen y los importes pagado y pendiente se registran en la sección 4.1. El modelo de datos debe guardar la fecha y hora de cada venta, y el estado de cobro de la venta debe poder derivarse (RN54). RF-PAG-02 sigue registrando solo la fecha de cada pago; la cuenta corriente (UI-11) deberá revisar si necesita la hora. El diseño de UI-09 queda para asignar a Gabi.
+- **Relacionado con:** HU-15, CU-15, CU-08, CU-10, CU-13, CU-14, RF-VTA-09, RF-VTA-18 a RF-VTA-21, RF-ANU-05, RN25, RN27, RN32, RN54, DEC-015, `docs/09-interfaz-usuario.md`

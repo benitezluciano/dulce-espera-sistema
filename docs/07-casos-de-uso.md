@@ -53,7 +53,7 @@ No hay actores secundarios en el MVP: WhatsApp e Instagram son canales externos 
 - CU-09 es la variante de CU-07 para ventas fiadas; incluye la identificación de la persona.
 - CU-12 requiere una persona con saldo, originado en CU-09.
 - CU-14 es la variante de CU-13 para ventas fiadas con pagos registrados (extiende).
-- CU-15 es el punto de entrada de CU-08, CU-13 y CU-14, que parten de una venta seleccionada en el listado.
+- CU-15 es el punto de entrada de CU-08, CU-13 y CU-14, que parten de una venta seleccionada en el listado; desde el detalle de una venta fiada también lleva a CU-10 (DEC-016).
 - CU-18 parte de un producto encontrado con CU-05 (incluido el filtro de inactivos) y condiciona a CU-07 y CU-09, que solo ofrecen productos activos.
 - CU-19 se puede iniciar desde la consulta de una variante (CU-05) y permite revisar lo registrado por CU-04.
 - CU-20 parte de una variante vista en el detalle de un producto encontrado con CU-05, y condiciona a CU-03, CU-04, CU-07 y CU-09: una variante inactiva no admite asignación ni corrección de stock ni se ofrece en ventas, y CU-03 ofrece reactivarla cuando se intenta agregar su misma combinación.
@@ -312,7 +312,7 @@ No hay actores secundarios en el MVP: WhatsApp e Instagram son canales externos 
 | Descripción | La propietaria registra una venta indicando productos, variantes, cantidades, precio, descuento opcional y uno o más medios de pago. El sistema calcula el total y descuenta el stock automáticamente. |
 | Actores | Principal: Propietaria / Secundario: Ninguno |
 | Precondiciones | La propietaria accedió al sistema. Existen productos activos con stock disponible. |
-| Postcondiciones | Éxito: la venta queda registrada con fecha actual, detalle completo, precios aplicados y medios de pago, sin asociarse a un nombre de cliente, y el stock de cada variante disminuye. Fallo: no se registra la venta y el stock no cambia. |
+| Postcondiciones | Éxito: la venta queda registrada con fecha y hora actuales, detalle completo, precios aplicados y medios de pago, sin asociarse a un nombre de cliente, y el stock de cada variante disminuye. Fallo: no se registra la venta y el stock no cambia. |
 
 ### Secuencia normal
 
@@ -325,7 +325,7 @@ No hay actores secundarios en el MVP: WhatsApp e Instagram son canales externos 
 | 5 | Si lo decide, modifica manualmente el precio aplicado por unidad de un ítem. | Recalcula el subtotal con el precio indicado, sin alterar el precio vigente del producto. |
 | 6 | Si lo decide, ingresa un descuento expresado como porcentaje. | Muestra el subtotal, el porcentaje y el importe del descuento, redondeado al peso entero, y el total final. |
 | 7 | Selecciona uno o más medios de pago (efectivo, transferencia o tarjeta de débito) e indica el importe de cada uno. Con un solo medio, el importe es el total final. | Valida que los importes sumen exactamente el total final; no registra vuelto. |
-| 8 | Confirma la venta. | Registra la venta con la fecha actual, el detalle, los precios aplicados, el descuento, el total y los medios de pago. Descuenta del stock las cantidades vendidas. |
+| 8 | Confirma la venta. | Registra la venta con la fecha y la hora actuales, el detalle, los precios aplicados, el descuento, el total y los medios de pago. Descuenta del stock las cantidades vendidas. |
 | 9 | — | Informa que la venta fue registrada. |
 
 ### Excepciones
@@ -409,7 +409,7 @@ No hay actores secundarios en el MVP: WhatsApp e Instagram son canales externos 
 | 2 | Selecciona la opción "Fiado". | Muestra el buscador de personas con autocompletado. |
 | 3 | Escribe nombre, apellido o teléfono de la persona. | Muestra las coincidencias a medida que escribe. |
 | 4 | Selecciona la persona. | Muestra sus datos y su saldo pendiente actual, sin pedir que los cargue de nuevo. |
-| 5 | Confirma la venta. | Registra la venta como fiada y pendiente de cobro, con fecha actual y detalle completo, asociada a la persona. Descuenta del stock las cantidades entregadas. |
+| 5 | Confirma la venta. | Registra la venta como fiada y pendiente de cobro, con fecha y hora actuales y detalle completo, asociada a la persona. Descuenta del stock las cantidades entregadas. |
 | 6 | — | Actualiza el saldo pendiente de la persona e informa que la venta fiada fue registrada. |
 
 ### Excepciones
@@ -651,9 +651,9 @@ No hay actores secundarios en el MVP: WhatsApp e Instagram son canales externos 
 
 | # | Acción (actor) | Reacción (sistema) |
 |---|----------------|--------------------|
-| 1 | Elige la opción de consultar ventas. | Muestra el listado ordenado de la más reciente a la más antigua, con fecha, importe total, medios de pago y estado de cada venta, e identifica las ventas anuladas. |
-| 2 | Si lo necesita, filtra por fecha o período, estado (pendiente de confirmación, fiada o anulada) y medio de pago. | Aplica únicamente los filtros seleccionados y muestra las ventas que cumplen todos los criterios. |
-| 3 | Selecciona una venta. | Muestra su detalle: productos, variantes, cantidades, precios aplicados, descuento, total, medios de pago, fecha y estado. Si es fiada, muestra la persona asociada; si está anulada, el motivo y la fecha de anulación. |
+| 1 | Elige la opción de consultar ventas. | Muestra el listado ordenado de la más reciente a la más antigua, con fecha y hora, un resumen de los productos, importe total, medios de pago y estado de cada venta (cobrada, pendiente de confirmación, fiada, fiada pagada o anulada, según RN54). |
+| 2 | Si lo necesita, filtra por fecha o período, estado (cobrada, pendiente de confirmación, fiada o anulada) y medio de pago. | Aplica únicamente los filtros seleccionados y muestra las ventas que cumplen todos los criterios. |
+| 3 | Selecciona una venta. | Muestra su detalle: productos, variantes, cantidades, precios aplicados, descuento, total, medios de pago, fecha y hora, y estado. Si es fiada, muestra la persona asociada, cuánto se pagó y cuánto falta, y permite ir a su cuenta corriente (CU-10); si está anulada, el motivo y la fecha de anulación. |
 | 4 | Si lo desea, elige una acción disponible para esa venta. | Inicia el caso de uso correspondiente: CU-08 si la transferencia está pendiente, CU-13 para anularla o CU-14 si es una venta fiada con pagos registrados. |
 
 ### Excepciones
@@ -661,7 +661,7 @@ No hay actores secundarios en el MVP: WhatsApp e Instagram son canales externos 
 | # | Situación | Respuesta del sistema |
 |---|-----------|-----------------------|
 | E1 | Todavía no hay ventas registradas. | Informa que no existen ventas. |
-| E2 | Ninguna venta cumple los filtros seleccionados. | Informa que no se encontraron coincidencias. |
+| E2 | Ninguna venta cumple los filtros seleccionados. | Informa que no se encontraron coincidencias. Una venta fiada no tiene medios de pago, por lo que no aparece al filtrar por medio de pago. |
 | E3 | La venta seleccionada está anulada. | Muestra su detalle con el motivo y la fecha de anulación, y no ofrece confirmarla ni anularla de nuevo. |
 | E4 | La venta ya fue cobrada o confirmada. | No ofrece la acción de confirmar la transferencia. |
 | E5 | Se pierde la conexión durante la consulta. | Informa que no se pudo obtener la información y permite reintentar. |
