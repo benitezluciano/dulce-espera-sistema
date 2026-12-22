@@ -8,6 +8,7 @@ Los wireframes de las interfaces de usuario del proyecto se encuentran disponibl
 
 ## Interfaces contempladas
 
-- **UI-01:** Búsqueda de productos *(actualizado)*.
+- **UI-01:** Búsqueda de productos *(completa)*.
 - **UI-02:** Detalle de producto y variantes *(actualizado)*.
-- **UI-03:** Alta y edición de producto **(Nuevo)**.
+- **UI-03:** Alta y edición de producto *(actualizado)*.
+- **UI-05:** Asignación, corrección y reposición de stock **(Nuevo)**.
